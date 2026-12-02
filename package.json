@@ -1,0 +1,19 @@
+{
+  "name": "stylish-lyrical-video",
+  "version": "1.0.0",
+  "description": "Generate stylish mixed-typography lyrical videos from SRT and audio using Node.js and FFmpeg",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "cli": "node src/index.js",
+    "demo": "node src/index.js --srt sample/lyrics.srt --audio sample/audio.mp3 --out output/demo.mp4"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.70",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "yt-dlp-exec": "^1.0.2"
+  }
+}

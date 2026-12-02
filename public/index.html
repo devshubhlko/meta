@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyrical Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Kalam&family=Montserrat:ital,wght@0,600;0,800;1,700&family=Noto+Sans+Devanagari:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-2: #fafaf8;
+      --border: #e4e2dc;
+      --text: #18181b;
+      --muted: #6b6a65;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px;
+    }
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar span { color: var(--muted); font-size: 0.88rem; }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+    @media (min-width: 881px) { .right-sticky { position: sticky; top: 20px; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #27272a;
+    }
+    input[type="text"], input[type="file"], select, textarea {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea {
+      min-height: 115px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      resize: vertical;
+    }
+    .field { margin-bottom: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { width: 100%; background: var(--accent); color: #fff; padding: 12px; font-size: 0.96rem; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: #f3f2ee; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+    .btn-danger { background: #fff; border-color: #fecaca; color: var(--danger); }
+    .btn-danger:hover { background: #fef2f2; }
+
+    .eta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .status { margin-top: 10px; font-size: 0.86rem; color: var(--muted); text-align: center; }
+    .status.error { color: var(--danger); }
+
+    .yt-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .yt-preview img { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; }
+    .yt-preview div { font-size: 0.82rem; color: var(--muted); }
+
+    .search-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .search-item:hover { border-color: var(--accent); background: #fffbeb; }
+
+    video#preview {
+      width: 100%;
+      max-height: 340px;
+      border-radius: 8px;
+      background: #000;
+      display: none;
+      margin-bottom: 12px;
+    }
+    .video-list { display: grid; gap: 8px; max-height: 400px; overflow-y: auto; }
+    .video-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .video-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .video-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .tpl-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tpl-card {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      background: #070B14;
+      color: #fff;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .tpl-card:hover { transform: translateY(-1px); }
+    .tpl-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.25); }
+    .tpl-card small { display: block; margin-top: 6px; font-size: 0.7rem; color: #a1a1aa; }
+
+    .anim-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 560px) { .anim-grid { grid-template-columns: repeat(3, 1fr); } }
+    .anim-card {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #27272a;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .anim-card:hover { background: #fafaf8; }
+    .anim-card.active { border-color: var(--accent); background: #fffbeb; color: var(--accent); }
+    .anim-icon { font-size: 1rem; display: block; margin-bottom: 2px; color: #7c3aed; font-weight: 800; }
+
+    .spotify-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #18181b;
+      color: #a1a1aa;
+      border-radius: 10px;
+    }
+    .spotify-box audio { width: 100%; height: 36px; margin-bottom: 10px; }
+    .spotify-lyrics {
+      max-height: 150px;
+      overflow-y: auto;
+      text-align: center;
+      scroll-behavior: smooth;
+    }
+    .spotify-line { padding: 4px 0; font-size: 0.9rem; transition: all 0.2s; }
+    .spotify-line.active { color: #fff; font-size: 1.05rem; font-weight: 700; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      text-align: center;
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .modal p { margin: 0 0 18px; font-size: 0.86rem; color: var(--muted); word-break: break-all; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>Lyrical Studio</h1>
+    <span>SRT + Audio to Stylish Video</span>
+  </div>
+
+  <div class="layout">
+    <!-- Left: Controls -->
+    <div class="card">
+      <form id="form">
+        <div class="section-title">Song Search / YouTube URL</div>
+        <div class="field">
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input type="text" id="audioQuery" autocomplete="off" value="Tum Hi Ho" placeholder="Type song name or paste YouTube URL" />
+            <input type="hidden" id="selectedAudioQuery" name="audioQuery" value="" />
+            <select id="lyricsSource" style="width:auto;min-width:130px;">
+              <option value="liriqo" selected>LiriQo (Default)</option>
+              <option value="lrclib">LRCLIB</option>
+            </select>
+            <button type="button" id="searchBtn" class="btn btn-secondary btn-sm" style="white-space:nowrap;">Search</button>
+          </div>
+          <div id="searchResults" style="margin-top:8px;display:grid;gap:6px;"></div>
+          <div class="yt-preview" id="ytPreview">
+            <img id="ytThumb" src="" alt="YouTube thumbnail" />
+            <div id="ytLabel">YouTube Video Linked</div>
+          </div>
+        </div>
+
+        <div class="spotify-box" id="spotifyBox">
+          <audio id="audioPreview" controls></audio>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:0.8rem;color:#d4d4d8;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span>Start: <strong id="startLabel">0:00</strong></span>
+                <button type="button" id="setStartNow" style="background:none;border:none;color:#d4944a;cursor:pointer;font-size:0.75rem;padding:0;">Set Current</button>
+              </div>
+              <input type="range" id="startRange" min="0" max="100" value="0" step="0.5" style="width:100%;accent-color:#d4944a;" />
+              <input type="hidden" name="startTime" id="startTimeInput" value="0" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span>End: <strong id="endLabel">0:30</strong> (<span id="clipLenLabel">30s</span>)</span>
+                <button type="button" id="setEndNow" style="background:none;border:none;color:#d4944a;cursor:pointer;font-size:0.75rem;padding:0;">Set Current</button>
+              </div>
+              <input type="range" id="endRange" min="0" max="100" value="30" step="0.5" style="width:100%;accent-color:#d4944a;" />
+              <input type="hidden" name="endTime" id="endTimeInput" value="0" />
+            </div>
+          </div>
+          <div class="spotify-lyrics" id="spotifyLyrics"></div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="aspect">Aspect Ratio</label>
+            <select id="aspect" name="aspect">
+              <option value="16:9">16:9 (YouTube)</option>
+              <option value="9:16">9:16 (Reels / Shorts)</option>
+              <option value="1:1">1:1 (Square)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="maxDuration">Duration</label>
+            <select id="maxDuration" name="maxDuration">
+              <option value="-1" selected>Free (Custom Drag)</option>
+              <option value="30">30 Seconds (Locked)</option>
+              <option value="40">40 Seconds (Locked)</option>
+              <option value="50">50 Seconds (Locked)</option>
+              <option value="60">60 Seconds (Locked)</option>
+              <option value="0">Full Song</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="textFlow">Word Flow Mode</label>
+          <select id="textFlow" name="textFlow">
+            <option value="word-by-word" selected>Word by Word (One by One)</option>
+            <option value="single-word">Single Word (1 Word at a Time)</option>
+            <option value="all-together">All Together (Line)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Entrance Effect</label>
+          <input type="hidden" id="animation" name="animation" value="rise" />
+          <div class="anim-grid" id="animGrid">
+            <div class="anim-card active" data-anim="rise"><span class="anim-icon">↑</span>Rise</div>
+            <div class="anim-card" data-anim="pop"><span class="anim-icon">◎</span>Pop</div>
+            <div class="anim-card" data-anim="fade"><span class="anim-icon">░</span>Fade</div>
+            <div class="anim-card" data-anim="typewriter"><span class="anim-icon">I_</span>Typewriter</div>
+            <div class="anim-card" data-anim="bounce"><span class="anim-icon">⌒</span>Bounce</div>
+            <div class="anim-card" data-anim="pan"><span class="anim-icon">→</span>Pan</div>
+            <div class="anim-card" data-anim="stomp"><span class="anim-icon">▣</span>Stomp</div>
+            <div class="anim-card" data-anim="merge"><span class="anim-icon">⇄</span>Merge</div>
+            <div class="anim-card" data-anim="block"><span class="anim-icon">▌</span>Block</div>
+            <div class="anim-card" data-anim="burst"><span class="anim-icon">✴</span>Burst</div>
+            <div class="anim-card" data-anim="roll"><span class="anim-icon">↻</span>Roll</div>
+            <div class="anim-card" data-anim="skate"><span class="anim-icon">▱</span>Skate</div>
+            <div class="anim-card" data-anim="spread"><span class="anim-icon">↔</span>Spread</div>
+            <div class="anim-card" data-anim="clarify"><span class="anim-icon">◐</span>Clarify</div>
+            <div class="anim-card" data-anim="wipe"><span class="anim-icon">◧</span>Wipe</div>
+            <div class="anim-card" data-anim="blur"><span class="anim-icon">◌</span>Blur</div>
+            <div class="anim-card" data-anim="drift"><span class="anim-icon">⇢</span>Drift</div>
+            <div class="anim-card" data-anim="tumble"><span class="anim-icon">⟲</span>Tumble</div>
+            <div class="anim-card" data-anim="neon"><span class="anim-icon">⚡</span>Neon</div>
+            <div class="anim-card" data-anim="scrapbook"><span class="anim-icon">❐</span>Scrapbook</div>
+            <div class="anim-card" data-anim="baseline"><span class="anim-icon">▁</span>Baseline</div>
+            <div class="anim-card" data-anim="combo-kinetic"><span class="anim-icon">✦</span>Kinetic Mix</div>
+            <div class="anim-card" data-anim="combo-energy"><span class="anim-icon">⚡</span>Energy Punch</div>
+            <div class="anim-card" data-anim="combo-editorial"><span class="anim-icon">❖</span>Editorial Flow</div>
+            <div class="anim-card" data-anim="combo-playful"><span class="anim-icon">◈</span>Playful Reel</div>
+            <div class="anim-card" data-anim="combo-random"><span class="anim-icon">🎲</span>Smart Random</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bgImage">Add BG Image / Video (Optional)</label>
+          <input type="file" id="bgImage" name="bgImage" accept="image/*,video/*" />
+          <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:400;font-size:0.8rem;cursor:pointer;">
+            <input type="checkbox" id="bgOverlay" name="bgOverlay" style="width:auto;" /> Dark Shadow on BG
+          </label>
+        </div>
+
+        <div class="field">
+          <label>Caption Template</label>
+          <input type="hidden" id="template" name="template" value="classic-gold" />
+          <div class="tpl-grid" id="tplGrid">
+            <div class="tpl-card active" data-tpl="classic-gold" style="background:#000;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;">KISI KA</div>
+              <div style="font-family:'Great Vibes',cursive;font-size:18px;color:#D4944A;line-height:1;">Khayaal</div>
+              <small>Classic Gold</small>
+            </div>
+            <div class="tpl-card" data-tpl="lime-punch">
+              <div style="font-family:'Great Vibes',cursive;font-size:13px;">it as the fix</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#A3E635;line-height:1;">SELLS</div>
+              <small>Lime Punch</small>
+            </div>
+            <div class="tpl-card" data-tpl="box-highlight">
+              <div><span style="background:#EAB308;color:#111;font-weight:800;font-size:11px;padding:1px 5px;font-style:italic;">I</span> <span style="background:#EF4444;color:#fff;font-weight:800;font-size:11px;padding:1px 5px;font-style:italic;">FIRED</span></div>
+              <div style="margin-top:3px;"><span style="background:#EF4444;color:#fff;font-weight:800;font-size:10px;padding:1px 5px;font-style:italic;">OUR BIGGEST</span></div>
+              <small>Box Highlight</small>
+            </div>
+            <div class="tpl-card" data-tpl="editorial-serif">
+              <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;">EARLY</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:1px;color:#d4d4d8;">ACCESS IS OPEN</div>
+              <small>Editorial Serif</small>
+            </div>
+            <div class="tpl-card" data-tpl="neon-underline">
+              <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;font-style:italic;text-decoration:underline;text-decoration-color:#A3E635;">remember</div>
+              <div style="margin-top:3px;"><span style="background:#F97316;color:#111;font-family:'Bebas Neue',sans-serif;font-size:14px;padding:0 6px;">TRADE.</span></div>
+              <small>Neon + Box</small>
+            </div>
+            <div class="tpl-card" data-tpl="amber-stack">
+              <div style="font-family:'Great Vibes',cursive;font-size:12px;">Marketing</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#FBBF24;line-height:1;">TEAMS LOSE</div>
+              <small>Amber Stack</small>
+            </div>
+            <div class="tpl-card" data-tpl="white-brush" style="background:#fafafa;color:#111;">
+              <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;">Challan?</div>
+              <div style="background:#EF4444;color:#111;font-family:'Kalam',cursive;font-size:11px;padding:1px 6px;border-radius:3px;display:inline-block;">5th wala last</div>
+              <small style="color:#666;">White Brush</small>
+            </div>
+            <div class="tpl-card" data-tpl="red-impact">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#EF4444;line-height:1;">DELHI</div>
+              <div style="font-family:'Great Vibes',cursive;font-size:13px;color:#FACC15;">is officially</div>
+              <small>Red Impact</small>
+            </div>
+            <div class="tpl-card" data-tpl="hindi-poetic" style="background:#8E8CE8;color:#111;">
+              <div style="font-family:'Kalam',cursive;font-size:14px;line-height:1.2;">शौक ही नहीं</div>
+              <div style="font-family:'Kalam',cursive;font-size:13px;line-height:1.2;">खुद को साबित</div>
+              <small style="color:#222;">Hindi Poetic</small>
+            </div>
+            <div class="tpl-card" data-tpl="03-bold-promo-hook">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#FACC15;line-height:1;">PROMO HOOK</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:9px;color:#e4e4e7;">CLEAN CAPTION</div>
+              <small>Bold Promo</small>
+            </div>
+            <div class="tpl-card" data-tpl="05-warm-editorial-italic" style="background:#110E0B;">
+              <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#FDE68A;">Warm Italic</div>
+              <div style="font-family:'Playfair Display',serif;font-size:10px;color:#e7e5e4;">Editorial</div>
+              <small>Warm Serif</small>
+            </div>
+            <div class="tpl-card" data-tpl="10-lower-third-label" style="background:#09090B;">
+              <div style="background:#fff;color:#111;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;padding:1px 6px;display:inline-block;">LOWER THIRD</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:9px;color:#d4d4d8;margin-top:2px;">Safe Zone</div>
+              <small>Lower-Third</small>
+            </div>
+            <div class="tpl-card" data-tpl="desi-kalakaar" style="background:#000;">
+              <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,0.7);">MEIN <span style="color:#F59E0B;font-size:15px;text-shadow:0 0 10px rgba(245,158,11,0.8);">SARI</span></div>
+              <small>Desi Kalakaar</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="box" style="margin-bottom:14px;">
+          <label style="margin-bottom:8px;">Colors (Optional — per line & BG)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <div id="wrapR1" style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
+              <span id="lblR1">L1:</span>
+              <input type="color" id="r1Picker" value="#ffffff" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="hidden" id="colorR1" name="colorR1" value="" />
+            </div>
+            <div id="wrapR2" style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
+              <span>L2:</span>
+              <input type="color" id="r2Picker" value="#d4944a" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="hidden" id="colorR2" name="colorR2" value="" />
+            </div>
+            <div id="wrapR3" style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
+              <span>L3:</span>
+              <input type="color" id="r3Picker" value="#9a9a9a" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="hidden" id="colorR3" name="colorR3" value="" />
+            </div>
+            <div id="wrapBox" style="display:none;align-items:center;gap:4px;font-size:0.8rem;">
+              <span>Box/Line:</span>
+              <input type="color" id="boxColorPicker" value="#ef4444" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="hidden" id="customBoxColor" name="customBoxColor" value="" />
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
+              <span>BG:</span>
+              <input type="color" id="bgColorPicker" value="#000000" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="hidden" id="customBgColor" name="customBgColor" value="" />
+            </div>
+            <button type="button" id="resetColorsBtn" class="btn btn-secondary btn-sm">Reset Default</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:0.8rem;flex-wrap:wrap;">
+            <span>Font Size: <strong id="fontScaleLabel">1.0x</strong></span>
+            <button type="button" id="fontMinusBtn" class="btn btn-secondary btn-sm">-</button>
+            <input type="range" id="fontScaleRange" name="fontScale" min="0.5" max="3.0" step="0.1" value="1.0" style="flex:1;min-width:100px;accent-color:var(--accent);" />
+            <button type="button" id="fontPlusBtn" class="btn btn-secondary btn-sm">+</button>
+            <button type="button" id="openFontModalBtn" class="btn btn-secondary btn-sm">Font</button>
+            <button type="button" id="boldToggleBtn" class="btn btn-secondary btn-sm" style="font-weight:800;">B</button>
+            <button type="button" id="italicToggleBtn" class="btn btn-secondary btn-sm" style="font-style:italic;">I</button>
+            <input type="hidden" id="customFont" name="customFont" value="" />
+            <input type="hidden" id="customBold" name="customBold" value="" />
+            <input type="hidden" id="customItalic" name="customItalic" value="" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label for="srtText" style="margin-bottom:0;">SRT / Lyrics</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="wordSrtBtn" class="btn btn-secondary btn-sm">Convert to Word-by-Word SRT</button>
+              <button type="button" id="resetSrtBtn" class="btn btn-secondary btn-sm" style="display:none;">Reset SRT</button>
+            </div>
+          </div>
+          <textarea id="srtText" name="srtText" placeholder="1&#10;00:00:00,400 --> 00:00:03,000&#10;{bold:KISI KA} {serif:Tak}&#10;{script:Khayaal}&#10;{muted:Nahi Hua}"></textarea>
+        </div>
+
+        <div class="eta-bar">
+          <span>Estimated Render Time:</span>
+          <strong id="etaText">~10–15 sec</strong>
+        </div>
+
+        <input type="hidden" name="captionX" id="captionXInput" value="0.5" />
+        <input type="hidden" name="captionY" id="captionYInput" value="0.5" />
+        <button type="submit" id="submitBtn" class="btn btn-primary">Generate Lyrical Video</button>
+        <div class="status" id="status"></div>
+      </form>
+    </div>
+
+    <!-- Right: Preview & History -->
+    <div class="card right-sticky">
+      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Live Style Preview</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="previewPlayBtn" class="btn btn-secondary btn-sm">▶ Play Clip</button>
+          <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.78rem;">Drag to move</span>
+        </div>
+      </div>
+      <canvas id="livePreviewCanvas" width="960" height="540" style="width:100%;max-height:380px;aspect-ratio:16/9;background:#000;border-radius:8px;margin:0 auto 16px;display:block;object-fit:contain;cursor:move;touch-action:none;"></canvas>
+
+      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Generated Videos</span>
+        <button type="button" id="clearAllBtn" class="btn btn-danger btn-sm">Clear All</button>
+      </div>
+      <video id="preview" controls></video>
+      <div class="video-list" id="videoList"></div>
+    </div>
+  </div>
+
+  <!-- Font Picker Modal -->
+  <div class="modal-backdrop" id="fontModal">
+    <div class="modal" style="max-width:420px;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Choose Font (English & Hindi)</h3>
+        <button type="button" id="closeFontModalBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div style="display:grid;gap:8px;max-height:340px;overflow-y:auto;">
+        <div class="search-item font-opt" data-font="" style="font-weight:600;">Template Default</div>
+        <div class="search-item font-opt" data-font="BebasNeue" style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;">Bebas Neue — KISI KA</div>
+        <div class="search-item font-opt" data-font="GreatVibes" style="font-family:'Great Vibes',cursive;font-size:1.4rem;">Great Vibes — Khayaal</div>
+        <div class="search-item font-opt" data-font="PlayfairDisplay" style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;">Playfair Display — Editorial</div>
+        <div class="search-item font-opt" data-font="Montserrat" style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;">Montserrat — BOLD MODERN</div>
+        <div class="search-item font-opt" data-font="Kalam" style="font-family:'Kalam',cursive;font-size:1.2rem;">Kalam — शौक ही नहीं रहा (Hindi)</div>
+        <div class="search-item font-opt" data-font="NotoSansDevanagari" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:1.1rem;font-weight:700;">Noto Sans — हम तेरे बिन (Hindi)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Loading Modal -->
+  <div class="modal-backdrop" id="loadingModal">
+    <div class="modal" style="max-width:320px;">
+      <h3 id="loadingTitle">Loading Song...</h3>
+      <p id="loadingMsg" style="margin-bottom:0;">Fetching synced lyrics & audio, please wait...</p>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+      <h3>Delete Video?</h3>
+      <p id="deleteTargetName">Are you sure you want to delete this video?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn" style="background:#dc2626;color:#fff;border-color:#dc2626;">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('status');
+    const previewEl = document.getElementById('preview');
+    const videoListEl = document.getElementById('videoList');
+    const srtTextEl = document.getElementById('srtText');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchResults = document.getElementById('searchResults');
+    const audioQueryEl = document.getElementById('audioQuery');
+    const selectedAudioQueryEl = document.getElementById('selectedAudioQuery');
+    const loadingModal = document.getElementById('loadingModal');
+    const loadingMsg = document.getElementById('loadingMsg');
+
+    let searchDebounce = null;
+    audioQueryEl.addEventListener('input', () => {
+      selectedAudioQueryEl.value = audioQueryEl.value;
+      clearTimeout(searchDebounce);
+      const q = audioQueryEl.value.trim();
+      if (q.length >= 3 && !/^https?:\/\//i.test(q)) {
+        searchDebounce = setTimeout(() => searchBtn.click(), 450);
+      }
+    });
+    const maxDurationEl = document.getElementById('maxDuration');
+    const etaTextEl = document.getElementById('etaText');
+    const ytPreviewEl = document.getElementById('ytPreview');
+    const ytThumbEl = document.getElementById('ytThumb');
+    const lyricsSourceEl = document.getElementById('lyricsSource');
+
+    async function fetchLiriqoSrt(queryOrUrl) {
+      const params = new URLSearchParams({ full: '1' });
+      if (/^https?:\/\//i.test(queryOrUrl) && !/youtube\.com|youtu\.be/i.test(queryOrUrl)) {
+        params.set('url', queryOrUrl);
+      } else {
+        params.set('title', queryOrUrl);
+      }
+      const res = await fetch('https://api.liriqo-alfarrizi.my.id/v1/lyrics?' + params.toString());
+      if (!res.ok) return '';
+      const data = await res.json();
+      const track = data.primary || (data.tracks && data.tracks[0]);
+      if (!track?.timed?.length) return '';
+      return track.timed
+        .map((line, i) => `${i + 1}\n${srtTime(Number(line.start) / 1000)} --> ${srtTime(Number(line.end) / 1000)}\n${line.text || ''}`)
+        .join('\n\n');
+    }
+    const loadAudioBtn = document.getElementById('loadAudioBtn');
+    const spotifyBox = document.getElementById('spotifyBox');
+    const audioPreview = document.getElementById('audioPreview');
+    const spotifyLyrics = document.getElementById('spotifyLyrics');
+    const startRange = document.getElementById('startRange');
+    const endRange = document.getElementById('endRange');
+    const startLabel = document.getElementById('startLabel');
+    const endLabel = document.getElementById('endLabel');
+    const clipLenLabel = document.getElementById('clipLenLabel');
+    const startTimeInput = document.getElementById('startTimeInput');
+    const endTimeInput = document.getElementById('endTimeInput');
+    const setStartNow = document.getElementById('setStartNow');
+    const setEndNow = document.getElementById('setEndNow');
+    let activeLyrics = [];
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncRangeUI(seekTo = null, changedSide = null) {
+      let s = parseFloat(startRange.value) || 0;
+      let e = parseFloat(endRange.value) || 0;
+      const maxDur = parseFloat(endRange.max) || 100;
+      const lockSec = parseInt(maxDurationEl.value, 10);
+
+      if (lockSec > 0) {
+        if (changedSide === 'end') {
+          s = Math.max(0, e - lockSec);
+          startRange.value = s;
+        } else {
+          e = Math.min(maxDur, s + lockSec);
+          endRange.value = e;
+        }
+      } else if (lockSec === 0) {
+        s = 0;
+        e = maxDur;
+        startRange.value = s;
+        endRange.value = e;
+      }
+
+      if (e <= s + 1) {
+        e = Math.min(maxDur, s + 1);
+        endRange.value = e;
+      }
+      startLabel.textContent = fmtTime(s);
+      endLabel.textContent = fmtTime(e);
+      const len = Math.round(e - s);
+      clipLenLabel.textContent = `${len}s`;
+      startTimeInput.value = s;
+      endTimeInput.value = e;
+      etaTextEl.textContent = `~${Math.max(2, Math.round(len * 0.35))}–${Math.max(4, Math.round(len * 0.55))} sec (${len}s clip)`;
+      if (seekTo !== null && Number.isFinite(audioPreview.duration)) {
+        audioPreview.currentTime = seekTo;
+      }
+    }
+
+    maxDurationEl.addEventListener('change', () => syncRangeUI(null, 'start'));
+
+    const previewPlayBtn = document.getElementById('previewPlayBtn');
+    previewPlayBtn.onclick = () => {
+      if (!audioPreview.src) return;
+      if (audioPreview.paused) {
+        const s = parseFloat(startRange.value) || 0;
+        const e = parseFloat(endRange.value) || 30;
+        if (audioPreview.currentTime < s || audioPreview.currentTime >= e) {
+          audioPreview.currentTime = s;
+        }
+        audioPreview.play().catch(() => {});
+        previewPlayBtn.textContent = '⏸ Pause Clip';
+      } else {
+        audioPreview.pause();
+        previewPlayBtn.textContent = '▶ Play Clip';
+      }
+    };
+    audioPreview.addEventListener('timeupdate', () => {
+      const e = parseFloat(endRange.value) || 0;
+      if (!audioPreview.paused && e > 0 && audioPreview.currentTime >= e) {
+        audioPreview.pause();
+        audioPreview.currentTime = parseFloat(startRange.value) || 0;
+        previewPlayBtn.textContent = '▶ Play Clip';
+      }
+    });
+    audioPreview.addEventListener('pause', () => { previewPlayBtn.textContent = '▶ Play Clip'; });
+    audioPreview.addEventListener('play', () => { previewPlayBtn.textContent = '⏸ Pause Clip'; });
+
+    audioPreview.addEventListener('loadedmetadata', () => {
+      const dur = Math.floor(audioPreview.duration || 0);
+      if (dur > 0) {
+        startRange.max = dur;
+        endRange.max = dur;
+        startRange.value = 0;
+        endRange.value = Math.min(dur, 30);
+        syncRangeUI();
+      }
+    });
+
+    startRange.addEventListener('input', () => syncRangeUI(parseFloat(startRange.value), 'start'));
+    endRange.addEventListener('input', () => syncRangeUI(parseFloat(endRange.value), 'end'));
+    setStartNow.onclick = () => {
+      startRange.value = Math.floor(audioPreview.currentTime);
+      syncRangeUI();
+    };
+    setEndNow.onclick = () => {
+      endRange.value = Math.ceil(audioPreview.currentTime);
+      syncRangeUI();
+    };
+
+    function parseSrtForPreview(srt) {
+      const cues = [];
+      srt.trim().split(/\r?\n\s*\r?\n/).forEach((block) => {
+        const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const tIdx = lines.findIndex((l) => l.includes('-->'));
+        if (tIdx === -1) return;
+        const [s, e] = lines[tIdx].split('-->').map((ts) => {
+          const m = ts.trim().match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/);
+          return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000 : 0;
+        });
+        const text = lines.slice(tIdx + 1).join(' ').replace(/\{[^:]+:([^}]+)\}/g, '$1');
+        if (text) cues.push({ start: s, end: e, text });
+      });
+      return cues;
+    }
+
+    function renderSpotifyLyrics() {
+      activeLyrics = parseSrtForPreview(srtTextEl.value);
+      spotifyLyrics.innerHTML = '';
+      activeLyrics.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.className = 'spotify-line';
+        div.id = 'sp-line-' + i;
+        div.style.cursor = 'pointer';
+        div.textContent = c.text;
+        div.onclick = () => {
+          audioPreview.currentTime = c.start;
+          audioPreview.play().catch(() => {});
+          drawLivePreview();
+        };
+        spotifyLyrics.appendChild(div);
+      });
+    }
+
+    const wordSrtBtn = document.getElementById('wordSrtBtn');
+    const resetSrtBtn = document.getElementById('resetSrtBtn');
+    let originalSrtBackup = '';
+
+    wordSrtBtn.addEventListener('click', () => {
+      const cues = parseSrtForPreview(srtTextEl.value);
+      if (!cues.length) return;
+      if (!originalSrtBackup) originalSrtBackup = srtTextEl.value;
+      const out = [];
+      let idx = 1;
+      cues.forEach((c) => {
+        const words = c.text.split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+        const step = (c.end - c.start) / words.length;
+        words.forEach((w, i) => {
+          const s = c.start + i * step;
+          const e = c.start + (i + 1) * step;
+          out.push(`${idx++}\n${srtTime(s)} --> ${srtTime(e)}\n${w}`);
+        });
+      });
+      srtTextEl.value = out.join('\n\n');
+      resetSrtBtn.style.display = 'inline-flex';
+      renderSpotifyLyrics();
+      drawLivePreview();
+      statusEl.className = 'status';
+      statusEl.textContent = `Converted to ${out.length} word-by-word SRT cues!`;
+    });
+
+    resetSrtBtn.addEventListener('click', () => {
+      if (!originalSrtBackup) return;
+      srtTextEl.value = originalSrtBackup;
+      originalSrtBackup = '';
+      resetSrtBtn.style.display = 'none';
+      renderSpotifyLyrics();
+      drawLivePreview();
+      statusEl.className = 'status';
+      statusEl.textContent = 'Restored original line-by-line SRT!';
+    });
+
+    srtTextEl.addEventListener('input', renderSpotifyLyrics);
+
+    let lastUserLyricsScroll = 0;
+    spotifyLyrics.addEventListener('wheel', () => { lastUserLyricsScroll = Date.now(); }, { passive: true });
+    spotifyLyrics.addEventListener('touchstart', () => { lastUserLyricsScroll = Date.now(); }, { passive: true });
+
+    audioPreview.addEventListener('timeupdate', () => {
+      const t = audioPreview.currentTime;
+      const idx = activeLyrics.findIndex((c) => t >= c.start && t <= c.end);
+      document.querySelectorAll('.spotify-line').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      if (idx >= 0 && Date.now() - lastUserLyricsScroll > 3000) {
+        const el = document.getElementById('sp-line-' + idx);
+        if (el) {
+          spotifyLyrics.scrollTop = el.offsetTop - spotifyLyrics.offsetTop - spotifyLyrics.clientHeight / 2 + el.clientHeight / 2;
+        }
+      }
+    });
+
+    async function loadAudioForQuery(q) {
+      if (!q) return;
+      try {
+        const res = await fetch('/api/audio-preview?q=' + encodeURIComponent(q));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed');
+        audioPreview.src = data.audioUrl;
+        spotifyBox.style.display = 'block';
+        renderSpotifyLyrics();
+        audioPreview.play().catch(() => {});
+      } catch (err) {
+        statusEl.className = 'status error';
+        statusEl.textContent = 'Audio load failed: ' + err.message;
+      }
+    }
+
+    function updateEta() {
+      const sec = parseInt(maxDurationEl.value, 10);
+      if (sec === 0) etaTextEl.textContent = '~60–120 sec (Full Song)';
+      else etaTextEl.textContent = `~${Math.round(sec * 0.35)}–${Math.round(sec * 0.55)} sec`;
+    }
+    maxDurationEl.addEventListener('change', updateEta);
+    updateEta();
+
+    function extractYtId(url) {
+      const m = url.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    audioQueryEl.addEventListener('input', () => {
+      const id = extractYtId(audioQueryEl.value.trim());
+      if (id) {
+        ytThumbEl.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+        ytPreviewEl.style.display = 'flex';
+      } else {
+        ytPreviewEl.style.display = 'none';
+      }
+    });
+
+    function parseLRC(text) {
+      const output = [];
+      text.split(/\r?\n/).forEach((line) => {
+        const regex = /\[(\d{2,}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+        const matches = [...line.matchAll(regex)];
+        const lyric = line.replace(regex, '').trim();
+        if (!lyric) return;
+        matches.forEach((m) => {
+          const min = Number(m[1]);
+          const sec = Number(m[2]);
+          const ms = Number((m[3] || '0').padEnd(3, '0'));
+          output.push({ time: min * 60 + sec + ms / 1000, text: lyric });
+        });
+      });
+      return output.sort((a, b) => a.time - b.time);
+    }
+
+    function srtTime(seconds) {
+      const ms = Math.round(seconds * 1000);
+      const h = Math.floor(ms / 3600000);
+      const m = Math.floor((ms % 3600000) / 60000);
+      const s = Math.floor((ms % 60000) / 1000);
+      const milli = ms % 1000;
+      return [h, m, s].map((v) => String(v).padStart(2, '0')).join(':') + ',' + String(milli).padStart(3, '0');
+    }
+
+    function lrcToSrt(lrcText) {
+      const items = parseLRC(lrcText);
+      return items
+        .map((item, i) => {
+          const start = item.time;
+          const end = items[i + 1] ? Math.max(items[i + 1].time, start + 0.5) : start + 4;
+          return `${i + 1}\n${srtTime(start)} --> ${srtTime(end)}\n${item.text}`;
+        })
+        .join('\n\n');
+    }
+
+    searchBtn.addEventListener('click', async () => {
+      const q = audioQueryEl.value.trim();
+      if (!q || /^https?:\/\//i.test(q)) return;
+      searchResults.innerHTML = '<small style="color:#6b6a65">Searching songs...</small>';
+      try {
+        const res = await fetch('/api/itunes-search?term=' + encodeURIComponent(q));
+        const data = await res.json();
+        const items = data.results || [];
+        if (!items.length) {
+          searchResults.innerHTML = '<small style="color:#dc2626">No songs found.</small>';
+          return;
+        }
+        searchResults.innerHTML = '';
+        items.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'search-item';
+          div.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;';
+          div.innerHTML = `<div style="display:flex;align-items:center;gap:10px;min-width:0;"><img src="${item.artworkUrl60}" style="width:46px;height:46px;object-fit:cover;border-radius:6px;flex-shrink:0;" /><div style="min-width:0;"><strong style="display:block;font-size:0.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.trackName}</strong><span style="color:#6b6a65;font-size:0.78rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.artistName} • ${item.collectionName || ''}</span></div></div><button type="button" class="btn btn-secondary btn-sm" style="flex-shrink:0;">Use</button>`;
+          div.onclick = async () => {
+            const backendQuery = `${item.trackName} ${item.artistName} audio`;
+            selectedAudioQueryEl.value = backendQuery;
+            loadingMsg.textContent = `Fetching lyrics & audio for "${item.trackName}"...`;
+            loadingModal.classList.add('open');
+            try {
+              const src = lyricsSourceEl.value;
+              let srt = '';
+              if (src === 'liriqo') {
+                const p = new URLSearchParams({ title: item.trackName, artist: item.artistName, full: '1' });
+                const r = await fetch('https://api.liriqo-alfarrizi.my.id/v1/lyrics?' + p.toString());
+                if (r.ok) {
+                  const d = await r.json();
+                  const tr = d.primary || (d.tracks && d.tracks[0]);
+                  if (tr?.timed?.length) {
+                    srt = tr.timed.map((l, i) => `${i + 1}\n${srtTime(Number(l.start) / 1000)} --> ${srtTime(Number(l.end) / 1000)}\n${l.text || ''}`).join('\n\n');
+                  }
+                }
+              } else if (src === 'lrclib') {
+                const lrcRes = await fetch('https://lrclib.net/api/search?' + new URLSearchParams({ track_name: item.trackName, artist_name: item.artistName }));
+                const lrcData = await lrcRes.json();
+                const match = Array.isArray(lrcData) ? lrcData.find((x) => x.syncedLyrics) : null;
+                if (match) srt = lrcToSrt(match.syncedLyrics);
+              }
+              if (srt) {
+                srtTextEl.value = srt;
+                renderSpotifyLyrics();
+                drawLivePreview();
+              }
+              await loadAudioForQuery(backendQuery);
+              statusEl.className = 'status';
+              statusEl.textContent = `Ready! "${item.trackName}" loaded.`;
+            } catch (err) {
+              statusEl.className = 'status error';
+              statusEl.textContent = 'Error: ' + err.message;
+            } finally {
+              loadingModal.classList.remove('open');
+            }
+          };
+          searchResults.appendChild(div);
+        });
+      } catch (err) {
+        searchResults.innerHTML = '<small style="color:#dc2626">Search failed: ' + err.message + '</small>';
+      }
+    });
+
+    function playVideo(url, autoPlay = false) {
+      previewEl.src = url;
+      previewEl.style.display = 'block';
+      if (autoPlay) previewEl.play().catch(() => {});
+    }
+
+    const templateEl = document.getElementById('template');
+    const aspectEl = document.getElementById('aspect');
+    const animationEl = document.getElementById('animation');
+    const textFlowEl = document.getElementById('textFlow');
+    textFlowEl.addEventListener('change', drawLivePreview);
+    const bgImageEl = document.getElementById('bgImage');
+    const bgOverlayEl = document.getElementById('bgOverlay');
+    const r1Picker = document.getElementById('r1Picker');
+    const r2Picker = document.getElementById('r2Picker');
+    const r3Picker = document.getElementById('r3Picker');
+    const colorR1El = document.getElementById('colorR1');
+    const colorR2El = document.getElementById('colorR2');
+    const colorR3El = document.getElementById('colorR3');
+    const bgColorPicker = document.getElementById('bgColorPicker');
+    const customBgColorEl = document.getElementById('customBgColor');
+    const boxColorPicker = document.getElementById('boxColorPicker');
+    const customBoxColorEl = document.getElementById('customBoxColor');
+    const resetColorsBtn = document.getElementById('resetColorsBtn');
+    const fontScaleRange = document.getElementById('fontScaleRange');
+    const fontScaleLabel = document.getElementById('fontScaleLabel');
+    const fontMinusBtn = document.getElementById('fontMinusBtn');
+    const fontPlusBtn = document.getElementById('fontPlusBtn');
+    const openFontModalBtn = document.getElementById('openFontModalBtn');
+    const closeFontModalBtn = document.getElementById('closeFontModalBtn');
+    const fontModal = document.getElementById('fontModal');
+    const customFontEl = document.getElementById('customFont');
+    const boldToggleBtn = document.getElementById('boldToggleBtn');
+    const italicToggleBtn = document.getElementById('italicToggleBtn');
+    const customBoldEl = document.getElementById('customBold');
+    const customItalicEl = document.getElementById('customItalic');
+
+    function updateFontScale(val) {
+      const clamped = Math.max(0.5, Math.min(3.0, Math.round(val * 10) / 10));
+      fontScaleRange.value = clamped;
+      fontScaleLabel.textContent = clamped.toFixed(1) + 'x';
+      drawLivePreview();
+    }
+    fontScaleRange.addEventListener('input', () => updateFontScale(parseFloat(fontScaleRange.value)));
+    fontMinusBtn.onclick = () => updateFontScale(parseFloat(fontScaleRange.value) - 0.1);
+    fontPlusBtn.onclick = () => updateFontScale(parseFloat(fontScaleRange.value) + 0.1);
+
+    openFontModalBtn.onclick = () => fontModal.classList.add('open');
+    closeFontModalBtn.onclick = () => fontModal.classList.remove('open');
+    document.querySelectorAll('.font-opt').forEach((opt) => {
+      opt.onclick = () => {
+        customFontEl.value = opt.dataset.font;
+        openFontModalBtn.textContent = opt.dataset.font || 'Font';
+        fontModal.classList.remove('open');
+        drawLivePreview();
+      };
+    });
+    boldToggleBtn.onclick = () => {
+      const on = customBoldEl.value !== '1';
+      customBoldEl.value = on ? '1' : '';
+      boldToggleBtn.style.background = on ? '#fef3c7' : '#fff';
+      boldToggleBtn.style.borderColor = on ? 'var(--accent)' : 'var(--border)';
+      drawLivePreview();
+    };
+    italicToggleBtn.onclick = () => {
+      const on = customItalicEl.value !== '1';
+      customItalicEl.value = on ? '1' : '';
+      italicToggleBtn.style.background = on ? '#fef3c7' : '#fff';
+      italicToggleBtn.style.borderColor = on ? 'var(--accent)' : 'var(--border)';
+      drawLivePreview();
+    };
+
+    r1Picker.addEventListener('input', () => { colorR1El.value = r1Picker.value; drawLivePreview(); });
+    r2Picker.addEventListener('input', () => { colorR2El.value = r2Picker.value; drawLivePreview(); });
+    r3Picker.addEventListener('input', () => { colorR3El.value = r3Picker.value; drawLivePreview(); });
+    boxColorPicker.addEventListener('input', () => { customBoxColorEl.value = boxColorPicker.value; drawLivePreview(); });
+    bgColorPicker.addEventListener('input', () => { customBgColorEl.value = bgColorPicker.value; drawLivePreview(); });
+    function syncColorPickers() {
+      const tpl = PREVIEW_TPL[templateEl.value] || PREVIEW_TPL['classic-gold'];
+      const c1 = tpl.r1.color;
+      const c2 = tpl.r2.color;
+      const c3 = tpl.r3.color;
+      r1Picker.value = colorR1El.value || c1;
+      r2Picker.value = colorR2El.value || c2;
+      r3Picker.value = colorR3El.value || c3;
+      bgColorPicker.value = customBgColorEl.value || tpl.bg;
+
+      const wrapR2 = document.getElementById('wrapR2');
+      const wrapR3 = document.getElementById('wrapR3');
+      const lblR1 = document.getElementById('lblR1');
+      if (c1 === c2 && c2 === c3) {
+        lblR1.textContent = 'Text:';
+        wrapR2.style.display = 'none';
+        wrapR3.style.display = 'none';
+      } else {
+        lblR1.textContent = 'L1:';
+        wrapR2.style.display = 'flex';
+        wrapR3.style.display = c3 === c1 || c3 === c2 ? 'none' : 'flex';
+      }
+      const wrapBox = document.getElementById('wrapBox');
+      const boxDef = tpl.r1.box || tpl.r2.box || tpl.r1.ul || tpl.r2.ul;
+      if (boxDef) {
+        wrapBox.style.display = 'flex';
+        boxColorPicker.value = customBoxColorEl.value || boxDef;
+      } else {
+        wrapBox.style.display = 'none';
+      }
+    }
+
+    resetColorsBtn.onclick = () => {
+      colorR1El.value = '';
+      colorR2El.value = '';
+      colorR3El.value = '';
+      customBoxColorEl.value = '';
+      customBgColorEl.value = '';
+      syncColorPickers();
+      drawLivePreview();
+    };
+
+    bgOverlayEl.addEventListener('change', drawLivePreview);
+    let previewBgImg = null;
+    let previewBgVideo = null;
+
+    bgImageEl.addEventListener('change', () => {
+      const file = bgImageEl.files?.[0];
+      if (!file) {
+        previewBgImg = null;
+        previewBgVideo = null;
+        drawLivePreview();
+        return;
+      }
+      if (file.type.startsWith('video/')) {
+        previewBgImg = null;
+        const vid = document.createElement('video');
+        vid.src = URL.createObjectURL(file);
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.onloadeddata = () => {
+          previewBgVideo = vid;
+          vid.play().catch(() => {});
+          function vidLoop() {
+            if (previewBgVideo === vid) {
+              drawLivePreview();
+              requestAnimationFrame(vidLoop);
+            }
+          }
+          requestAnimationFrame(vidLoop);
+        };
+      } else {
+        previewBgVideo = null;
+        const img = new Image();
+        img.onload = () => {
+          previewBgImg = img;
+          drawLivePreview();
+        };
+        img.src = URL.createObjectURL(file);
+      }
+    });
+    const liveCanvas = document.getElementById('livePreviewCanvas');
+    const liveCtx = liveCanvas.getContext('2d');
+
+    const captionXInput = document.getElementById('captionXInput');
+    const captionYInput = document.getElementById('captionYInput');
+    let captionX = 0.5;
+    let captionY = 0.5;
+    let isDraggingCaption = false;
+
+    function updateCaptionPos(e) {
+      const rect = liveCanvas.getBoundingClientRect();
+      captionX = Math.max(0.15, Math.min(0.85, (e.clientX - rect.left) / rect.width));
+      captionY = Math.max(0.15, Math.min(0.85, (e.clientY - rect.top) / rect.height));
+      captionXInput.value = captionX.toFixed(3);
+      captionYInput.value = captionY.toFixed(3);
+      drawLivePreview();
+    }
+    liveCanvas.addEventListener('pointerdown', (e) => { isDraggingCaption = true; liveCanvas.setPointerCapture(e.pointerId); updateCaptionPos(e); });
+    liveCanvas.addEventListener('pointermove', (e) => { if (isDraggingCaption) updateCaptionPos(e); });
+    liveCanvas.addEventListener('pointerup', () => { isDraggingCaption = false; });
+
+    function updatePreviewAspect() {
+      const a = aspectEl.value;
+      if (a === '9:16') {
+        liveCanvas.width = 540;
+        liveCanvas.height = 960;
+        liveCanvas.style.aspectRatio = '9/16';
+        liveCanvas.style.width = 'auto';
+        liveCanvas.style.height = '360px';
+      } else if (a === '1:1') {
+        liveCanvas.width = 640;
+        liveCanvas.height = 640;
+        liveCanvas.style.aspectRatio = '1/1';
+        liveCanvas.style.width = 'auto';
+        liveCanvas.style.height = '340px';
+      } else {
+        liveCanvas.width = 960;
+        liveCanvas.height = 540;
+        liveCanvas.style.aspectRatio = '16/9';
+        liveCanvas.style.width = '100%';
+        liveCanvas.style.height = 'auto';
+      }
+      drawLivePreview();
+    }
+    aspectEl.addEventListener('change', updatePreviewAspect);
+
+    const PREVIEW_TPL = {
+      'classic-gold': {
+        bg: '#000000', glow: 'rgba(32,24,16,0.35)',
+        r1: { font: '700 58px "Bebas Neue", sans-serif', color: '#FFFFFF' },
+        r2: { font: '68px "Great Vibes", cursive', color: '#D4944A', shadow: 'rgba(212,148,74,0.4)' },
+        r3: { font: '700 34px "Playfair Display", serif', color: '#9A9A9A' },
+      },
+      'lime-punch': {
+        bg: '#070B14', glow: 'rgba(163,230,53,0.12)',
+        r1: { font: '42px "Great Vibes", cursive', color: '#FFFFFF' },
+        r2: { font: '700 92px "Bebas Neue", sans-serif', color: '#A3E635', shadow: 'rgba(0,0,0,0.7)' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      'box-highlight': {
+        bg: '#090D16', glow: 'rgba(239,68,68,0.12)',
+        r1: { font: 'italic 800 40px "Montserrat", sans-serif', color: '#111111', box: '#EAB308' },
+        r2: { font: 'italic 800 44px "Montserrat", sans-serif', color: '#FFFFFF', box: '#EF4444' },
+        r3: { font: '700 30px "Montserrat", sans-serif', color: '#FFFFFF', box: '#78350F' },
+      },
+      'editorial-serif': {
+        bg: '#080B12', glow: 'rgba(255,255,255,0.08)',
+        r1: { font: '700 76px "Playfair Display", serif', color: '#FFFFFF' },
+        r2: { font: '600 26px "Montserrat", sans-serif', color: '#E4E4E7' },
+        r3: { font: '600 22px "Montserrat", sans-serif', color: '#A1A1AA' },
+      },
+      'neon-underline': {
+        bg: '#070B14', glow: 'rgba(249,115,22,0.12)',
+        r1: { font: 'italic 800 46px "Montserrat", sans-serif', color: '#FFFFFF', ul: '#A3E635' },
+        r2: { font: '700 72px "Bebas Neue", sans-serif', color: '#111111', box: '#F97316' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#FFFFFF' },
+      },
+      'amber-stack': {
+        bg: '#090D16', glow: 'rgba(251,191,36,0.12)',
+        r1: { font: '42px "Great Vibes", cursive', color: '#FFFFFF' },
+        r2: { font: '700 84px "Bebas Neue", sans-serif', color: '#FBBF24', shadow: 'rgba(0,0,0,0.7)' },
+        r3: { font: '38px "Great Vibes", cursive', color: '#F4F4F5' },
+      },
+      'white-brush': {
+        bg: '#FAFAFA', glow: 'rgba(239,68,68,0.06)',
+        r1: { font: '700 68px "Playfair Display", serif', color: '#111111' },
+        r2: { font: '42px "Kalam", cursive', color: '#111111', box: '#EF4444' },
+        r3: { font: '34px "Kalam", cursive', color: '#111111' },
+      },
+      'red-impact': {
+        bg: '#070B14', glow: 'rgba(239,68,68,0.14)',
+        r1: { font: '700 84px "Bebas Neue", sans-serif', color: '#EF4444', shadow: 'rgba(0,0,0,0.7)' },
+        r2: { font: '44px "Great Vibes", cursive', color: '#FACC15' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      'hindi-poetic': {
+        bg: '#8E8CE8', glow: 'rgba(255,255,255,0.18)',
+        r1: { font: '46px "Kalam", cursive', color: '#111111' },
+        r2: { font: '46px "Kalam", cursive', color: '#111111' },
+        r3: { font: '46px "Kalam", cursive', color: '#111111' },
+      },
+      '01-clean-minimalist': {
+        bg: '#09090B', glow: 'rgba(255,255,255,0.06)',
+        r1: { font: '600 32px "Montserrat", sans-serif', color: '#F4F4F5' },
+        r2: { font: '700 38px "Montserrat", sans-serif', color: '#FFFFFF' },
+        r3: { font: '600 30px "Montserrat", sans-serif', color: '#D4D4D8' },
+      },
+      '02-editorial-script': {
+        bg: '#09090B', glow: 'rgba(212,148,74,0.12)',
+        r1: { font: '600 30px "Montserrat", sans-serif', color: '#E4E4E7' },
+        r2: { font: '64px "Great Vibes", cursive', color: '#D4944A' },
+        r3: { font: '600 30px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      '03-bold-promo-hook': {
+        bg: '#070B14', glow: 'rgba(255,255,255,0.08)',
+        r1: { font: '700 72px "Bebas Neue", sans-serif', color: '#FFFFFF' },
+        r2: { font: '700 72px "Bebas Neue", sans-serif', color: '#FACC15' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      '04-neon-problem-hook': {
+        bg: '#070B14', glow: 'rgba(163,230,53,0.14)',
+        r1: { font: '42px "Great Vibes", cursive', color: '#FFFFFF' },
+        r2: { font: '700 84px "Bebas Neue", sans-serif', color: '#A3E635' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      '05-warm-editorial-italic': {
+        bg: '#110E0B', glow: 'rgba(253,230,138,0.10)',
+        r1: { font: 'italic 700 40px "Playfair Display", serif', color: '#FEF3C7' },
+        r2: { font: 'italic 700 48px "Playfair Display", serif', color: '#FDE68A' },
+        r3: { font: 'italic 700 36px "Playfair Display", serif', color: '#E7E5E4' },
+      },
+      '06-vertical-edge-title': {
+        bg: '#070B14', glow: 'rgba(190,242,100,0.10)',
+        r1: { font: '700 68px "Bebas Neue", sans-serif', color: '#BEF264' },
+        r2: { font: '700 68px "Bebas Neue", sans-serif', color: '#BEF264' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#FFFFFF' },
+      },
+      '07-mixed-kinetic-emphasis': {
+        bg: '#090D16', glow: 'rgba(249,115,22,0.12)',
+        r1: { font: 'italic 800 38px "Montserrat", sans-serif', color: '#FFFFFF', ul: '#A3E635' },
+        r2: { font: '700 68px "Bebas Neue", sans-serif', color: '#111111', box: '#F97316' },
+        r3: { font: '600 28px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      '08-minimal-clean-base': {
+        bg: '#09090B', glow: 'rgba(255,255,255,0.05)',
+        r1: { font: '600 28px "Montserrat", sans-serif', color: '#FFFFFF' },
+        r2: { font: '700 32px "Montserrat", sans-serif', color: '#FFFFFF' },
+        r3: { font: '600 26px "Montserrat", sans-serif', color: '#E4E4E7' },
+      },
+      '09-chunky-rounded-pop': {
+        bg: '#090D16', glow: 'rgba(239,68,68,0.12)',
+        r1: { font: 'italic 800 38px "Montserrat", sans-serif', color: '#111111', box: '#EAB308' },
+        r2: { font: 'italic 800 42px "Montserrat", sans-serif', color: '#FFFFFF', box: '#EF4444' },
+        r3: { font: '700 30px "Montserrat", sans-serif', color: '#FFFFFF', box: '#78350F' },
+      },
+      '10-lower-third-label': {
+        bg: '#09090B', glow: 'rgba(255,255,255,0.06)',
+        r1: { font: '700 28px "Montserrat", sans-serif', color: '#111111', box: '#FFFFFF' },
+        r2: { font: '700 30px "Montserrat", sans-serif', color: '#FFFFFF', box: '#18181B' },
+        r3: { font: '600 24px "Montserrat", sans-serif', color: '#D4D4D8' },
+      },
+      'desi-kalakaar': {
+        bg: '#000000', glow: 'rgba(245,158,11,0.10)',
+        r1: { font: '800 38px "Montserrat", sans-serif', color: '#FFFFFF', shadow: 'rgba(255,255,255,0.7)' },
+        r2: { font: '800 64px "Montserrat", sans-serif', color: '#F59E0B', shadow: 'rgba(245,158,11,0.8)' },
+        r3: { font: '800 34px "Montserrat", sans-serif', color: '#FFFFFF', shadow: 'rgba(255,255,255,0.6)' },
+      },
+    };
+
+    const COMBO_POOLS = {
+      'combo-kinetic': ['rise', 'pop', 'pan', 'stomp'],
+      'combo-energy': ['stomp', 'bounce', 'burst', 'neon'],
+      'combo-editorial': ['fade', 'clarify', 'rise', 'spread'],
+      'combo-playful': ['bounce', 'roll', 'skate', 'tumble'],
+      'combo-random': ['rise', 'pop', 'pan', 'stomp', 'bounce', 'blur', 'neon', 'roll', 'skate', 'merge'],
+    };
+
+    function resolveEffect(rawAnim, seedIdx) {
+      const pool = COMBO_POOLS[rawAnim];
+      if (!pool) return rawAnim;
+      return pool[Math.abs(seedIdx) % pool.length];
+    }
+
+    function drawLivePreview(overrideElapsed = null) {
+      const w = liveCanvas.width;
+      const h = liveCanvas.height;
+      const tpl = PREVIEW_TPL[templateEl.value] || PREVIEW_TPL['classic-gold'];
+
+      if (previewBgVideo && previewBgVideo.readyState >= 2) {
+        const s = Math.max(w / previewBgVideo.videoWidth, h / previewBgVideo.videoHeight);
+        const dw = previewBgVideo.videoWidth * s;
+        const dh = previewBgVideo.videoHeight * s;
+        liveCtx.drawImage(previewBgVideo, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        if (bgOverlayEl.checked) {
+          liveCtx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+          liveCtx.fillRect(0, 0, w, h);
+        }
+      } else if (previewBgImg) {
+        const s = Math.max(w / previewBgImg.width, h / previewBgImg.height);
+        const dw = previewBgImg.width * s;
+        const dh = previewBgImg.height * s;
+        liveCtx.drawImage(previewBgImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        if (bgOverlayEl.checked) {
+          liveCtx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+          liveCtx.fillRect(0, 0, w, h);
+        }
+      } else {
+        liveCtx.fillStyle = customBgColorEl.value || tpl.bg;
+        liveCtx.fillRect(0, 0, w, h);
+        const grad = liveCtx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.6);
+        grad.addColorStop(0, tpl.glow);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        liveCtx.fillStyle = grad;
+        liveCtx.fillRect(0, 0, w, h);
+      }
+
+      const t = audioPreview.currentTime || 0;
+      const cue = activeLyrics.find((c) => t >= c.start && t <= c.end) || activeLyrics[0];
+      const fullText = cue ? cue.text : 'KISI KA Tak Khayaal Nahi Hua';
+      let words = fullText.split(/\s+/).filter(Boolean);
+      if (cue && textFlowEl.value === 'single-word' && words.length > 1) {
+        const dur = Math.max(0.2, cue.end - cue.start);
+        const progress = Math.max(0, Math.min(0.999, (t - cue.start) / dur));
+        const wordIdx = Math.floor(progress * words.length);
+        words = [words[wordIdx]];
+        if (typeof overrideElapsed !== 'number' && !audioPreview.paused) {
+          const wordDur = dur / words.length;
+          elapsed = (t - cue.start) - wordIdx * (dur / fullText.split(/\s+/).filter(Boolean).length);
+        }
+      }
+      const isHindi = /[\u0900-\u097F]/.test(fullText);
+
+      let elapsed = cue && !audioPreview.paused ? Math.max(0, t - cue.start) : 10;
+      if (typeof overrideElapsed === 'number') elapsed = overrideElapsed;
+      const remaining = cue && !audioPreview.paused ? Math.max(0, cue.end - t) : 10;
+      const fadeOut = remaining < 0.25 ? Math.max(0, remaining / 0.25) : 1;
+      const easeOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+
+      const cx = w * captionX;
+      const cy = h * captionY;
+      let rows = [];
+      if (words.length <= 3) {
+        rows = [{ text: words.join(' '), cfg: tpl.r2, y: cy }];
+      } else if (words.length <= 5) {
+        const mid = Math.ceil(words.length / 2);
+        rows = [
+          { text: words.slice(0, mid).join(' '), cfg: tpl.r1, y: cy - 22 },
+          { text: words.slice(mid).join(' '), cfg: tpl.r2, y: cy + 24 },
+        ];
+      } else {
+        const r1Text = words.slice(0, Math.max(1, Math.floor(words.length / 3))).join(' ');
+        const r2Text = words.slice(Math.max(1, Math.floor(words.length / 3)), Math.max(2, Math.floor((words.length * 2) / 3))).join(' ');
+        const r3Text = words.slice(Math.max(2, Math.floor((words.length * 2) / 3))).join(' ');
+        rows = [
+          { text: r1Text, cfg: tpl.r1, y: cy - 42 },
+          { text: r2Text, cfg: tpl.r2, y: cy + 2 },
+          { text: r3Text, cfg: tpl.r3, y: cy + 44 },
+        ].filter((r) => r.text);
+      }
+
+      liveCtx.textAlign = 'center';
+      liveCtx.textBaseline = 'middle';
+
+      let globalWordIdx = 0;
+      const totalWordsCount = rows.reduce((s, r) => s + r.text.split(/\s+/).filter(Boolean).length, 0) || 1;
+      const cueDur = cue ? Math.max(0.4, cue.end - cue.start) : 1;
+
+      rows.forEach((row, idx) => {
+        const isSingle = textFlowEl.value === 'single-word';
+        const isWordByWord = textFlowEl.value === 'word-by-word' && cue && !audioPreview.paused;
+        const fScale = parseFloat(fontScaleRange.value) || 1.0;
+
+        liveCtx.save();
+        const FONT_CSS = {
+          BebasNeue: '700 64px "Bebas Neue", sans-serif',
+          GreatVibes: '58px "Great Vibes", cursive',
+          PlayfairDisplay: '700 52px "Playfair Display", serif',
+          Montserrat: '800 44px "Montserrat", sans-serif',
+          Kalam: '48px "Kalam", cursive',
+          NotoSansDevanagari: '700 44px "Noto Sans Devanagari", sans-serif',
+        };
+        let baseFont = customFontEl.value ? FONT_CSS[customFontEl.value] : ((isHindi && templateEl.value !== 'hindi-poetic') ? FONT_CSS.NotoSansDevanagari : row.cfg.font);
+        if (customBoldEl.value === '1' && !/^\s*(700|800|bold)/.test(baseFont)) baseFont = 'bold ' + baseFont;
+        if (customItalicEl.value === '1' && !/italic/.test(baseFont)) baseFont = 'italic ' + baseFont;
+        liveCtx.font = baseFont;
+
+        const rowWords = row.text.split(/\s+/).filter(Boolean);
+        const totalRowW = liveCtx.measureText(row.text).width;
+        const spaceW = liveCtx.measureText(' ').width;
+
+        if (!isWordByWord) {
+          const anim = resolveEffect(animationEl.value, idx + Math.floor(t));
+          const p = easeOut(elapsed / 0.38);
+          let alpha = p * fadeOut;
+          let slideX = 0;
+          let slideY = 0;
+          let scale = 1;
+          let drawText = row.text;
+
+          if (anim === 'rise' || anim === 'baseline') { slideY = (1 - p) * 26; }
+          else if (anim === 'pan' || anim === 'drift' || anim === 'wipe') { slideX = (1 - p) * -40; }
+          else if (anim === 'merge') { slideX = (idx % 2 === 0 ? -1 : 1) * (1 - p) * 50; }
+          else if (anim === 'pop' || anim === 'burst') { scale = 0.7 + 0.3 * p; }
+          else if (anim === 'stomp') { scale = 1.45 - 0.45 * p; }
+          else if (anim === 'bounce') { slideY = -Math.abs(Math.sin(p * Math.PI * 1.5)) * (1 - p) * 28; }
+          else if (anim === 'roll' || anim === 'tumble' || anim === 'scrapbook') { liveCtx.rotate((1 - p) * (idx % 2 === 0 ? -0.15 : 0.15)); }
+          else if (anim === 'skate') { liveCtx.transform(1, 0, (1 - p) * -0.3, 1, (1 - p) * -30, 0); }
+          else if (anim === 'spread') { scale = 0.85 + 0.15 * p; }
+          else if (anim === 'blur' || anim === 'clarify') { liveCtx.filter = `blur(${Math.round((1 - p) * 6)}px)`; }
+          else if (anim === 'neon') { liveCtx.shadowColor = row.cfg.color; liveCtx.shadowBlur = 18 * p; }
+          else if ((anim === 'typewriter' || anim === 'block') && cue && !audioPreview.paused) {
+            const chars = Math.max(1, Math.ceil(row.text.length * Math.min(1, elapsed / (cueDur * 0.65))));
+            drawText = row.text.slice(0, chars);
+            alpha = fadeOut;
+          }
+
+          liveCtx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          liveCtx.translate(cx + slideX, row.y + slideY);
+          liveCtx.scale(scale * fScale, scale * fScale);
+
+          if (row.cfg.box) {
+            liveCtx.fillStyle = customBoxColorEl.value || row.cfg.box;
+            liveCtx.fillRect(-totalRowW / 2 - 18, -28, totalRowW + 36, 56);
+          }
+          const overrideColor = idx === 0 ? colorR1El.value : idx === 1 ? colorR2El.value : colorR3El.value;
+          liveCtx.fillStyle = overrideColor || row.cfg.color;
+          if (row.cfg.shadow) {
+            liveCtx.shadowColor = row.cfg.shadow;
+            liveCtx.shadowBlur = 14;
+          }
+          liveCtx.fillText(drawText, 0, 0);
+          if (row.cfg.ul) {
+            liveCtx.fillStyle = customBoxColorEl.value || row.cfg.ul;
+            liveCtx.fillRect(-totalRowW / 2, 28, totalRowW, 5);
+          }
+        } else {
+          liveCtx.translate(cx, row.y);
+          liveCtx.scale(fScale, fScale);
+          let curX = -totalRowW / 2;
+          const overrideColor = idx === 0 ? colorR1El.value : idx === 1 ? colorR2El.value : colorR3El.value;
+          rowWords.forEach((wText) => {
+            const wWidth = liveCtx.measureText(wText).width;
+            const wordStart = (globalWordIdx / totalWordsCount) * (cueDur * 0.8);
+            const wp = easeOut((elapsed - wordStart) / 0.22);
+            if (wp > 0.01) {
+              const anim = resolveEffect(animationEl.value, globalWordIdx);
+              let wx = curX + wWidth / 2;
+              let wy = 0;
+              let wScale = 1;
+              liveCtx.save();
+              liveCtx.globalAlpha = Math.max(0, Math.min(1, wp * fadeOut));
+              if (anim === 'rise' || anim === 'baseline') wy = (1 - wp) * 24;
+              else if (anim === 'pan' || anim === 'drift' || anim === 'wipe') wx -= (1 - wp) * 35;
+              else if (anim === 'pop' || anim === 'burst') wScale = 0.65 + 0.35 * wp;
+              else if (anim === 'stomp') wScale = 1.45 - 0.45 * wp;
+              else if (anim === 'bounce') wy = -Math.abs(Math.sin(wp * Math.PI * 1.5)) * (1 - wp) * 26;
+              else if (anim === 'blur' || anim === 'clarify') liveCtx.filter = `blur(${Math.round((1 - wp) * 6)}px)`;
+              else if (anim === 'roll' || anim === 'tumble' || anim === 'scrapbook') liveCtx.rotate((1 - wp) * -0.18);
+
+              liveCtx.translate(wx, wy);
+              liveCtx.scale(wScale, wScale);
+              if (row.cfg.box) {
+                liveCtx.fillStyle = customBoxColorEl.value || row.cfg.box;
+                liveCtx.fillRect(-wWidth / 2 - 8, -28, wWidth + 16, 56);
+              }
+              liveCtx.fillStyle = overrideColor || row.cfg.color;
+              if (anim === 'neon') {
+                liveCtx.shadowColor = overrideColor || row.cfg.color;
+                liveCtx.shadowBlur = 18 * wp;
+              } else if (row.cfg.shadow) {
+                liveCtx.shadowColor = row.cfg.shadow;
+                liveCtx.shadowBlur = 14;
+              }
+              liveCtx.fillText(wText, 0, 0);
+              if (row.cfg.ul) {
+                liveCtx.fillStyle = customBoxColorEl.value || row.cfg.ul;
+                liveCtx.fillRect(-wWidth / 2, 28, wWidth, 5);
+              }
+              liveCtx.restore();
+            }
+            curX += wWidth + spaceW;
+            globalWordIdx++;
+          });
+        }
+        liveCtx.restore();
+      });
+    }
+
+    let previewAnimStart = 0;
+    let hoverAnimTimer = null;
+    let savedAnimBeforeHover = null;
+
+    document.querySelectorAll('.anim-card').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        if (!audioPreview.paused) return;
+        savedAnimBeforeHover = animationEl.value;
+        animationEl.value = card.dataset.anim;
+        let start = performance.now();
+        function hoverLoop() {
+          if (hoverAnimTimer === null) return;
+          const dt = ((performance.now() - start) % 900) / 1000;
+          drawLivePreview(dt);
+          hoverAnimTimer = requestAnimationFrame(hoverLoop);
+        }
+        hoverAnimTimer = requestAnimationFrame(hoverLoop);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (hoverAnimTimer !== null) {
+          cancelAnimationFrame(hoverAnimTimer);
+          hoverAnimTimer = null;
+        }
+        if (savedAnimBeforeHover !== null) {
+          animationEl.value = savedAnimBeforeHover;
+          savedAnimBeforeHover = null;
+        }
+        drawLivePreview();
+      });
+
+      card.addEventListener('click', () => {
+        savedAnimBeforeHover = null;
+        document.querySelectorAll('.anim-card').forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        animationEl.value = card.dataset.anim;
+        previewAnimStart = performance.now();
+        function playPreviewOnce() {
+          const dt = (performance.now() - previewAnimStart) / 1000;
+          drawLivePreview(dt);
+          if (dt < 0.7 && audioPreview.paused) requestAnimationFrame(playPreviewOnce);
+        }
+        requestAnimationFrame(playPreviewOnce);
+      });
+    });
+
+    document.querySelectorAll('.tpl-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.tpl-card').forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        templateEl.value = card.dataset.tpl;
+        colorR1El.value = '';
+        colorR2El.value = '';
+        colorR3El.value = '';
+        customBgColorEl.value = '';
+        syncColorPickers();
+        drawLivePreview();
+      });
+    });
+    syncColorPickers();
+    templateEl.addEventListener('change', drawLivePreview);
+    audioPreview.addEventListener('timeupdate', drawLivePreview);
+    srtTextEl.addEventListener('input', drawLivePreview);
+
+    function animateLoop() {
+      if (!audioPreview.paused && !audioPreview.ended) {
+        drawLivePreview();
+        requestAnimationFrame(animateLoop);
+      }
+    }
+    audioPreview.addEventListener('play', () => requestAnimationFrame(animateLoop));
+    drawLivePreview();
+
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    clearAllBtn.onclick = async () => {
+      previewEl.pause();
+      previewEl.removeAttribute('src');
+      previewEl.load();
+      previewEl.style.display = 'none';
+      audioPreview.pause();
+      audioPreview.removeAttribute('src');
+      await fetch('/api/clear-all', { method: 'DELETE' });
+      loadVideoList();
+      statusEl.className = 'status';
+      statusEl.textContent = 'All uploads & outputs cleared!';
+    };
+
+    let pendingDeleteFile = null;
+    const deleteModal = document.getElementById('deleteModal');
+    const deleteTargetName = document.getElementById('deleteTargetName');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+    function deleteVideo(filename) {
+      pendingDeleteFile = filename;
+      deleteTargetName.textContent = `Are you sure you want to delete "${filename}"?`;
+      deleteModal.classList.add('open');
+    }
+
+    cancelDeleteBtn.onclick = () => {
+      pendingDeleteFile = null;
+      deleteModal.classList.remove('open');
+    };
+
+    confirmDeleteBtn.onclick = async () => {
+      if (!pendingDeleteFile) return;
+      const filename = pendingDeleteFile;
+      deleteModal.classList.remove('open');
+      pendingDeleteFile = null;
+      if (previewEl.src.endsWith('/' + filename)) {
+        previewEl.pause();
+        previewEl.removeAttribute('src');
+        previewEl.load();
+        previewEl.style.display = 'none';
+      }
+      const res = await fetch('/api/videos/' + encodeURIComponent(filename), { method: 'DELETE' });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        statusEl.className = 'status error';
+        statusEl.textContent = 'Delete failed: ' + (err.error || res.statusText);
+        return;
+      }
+      loadVideoList();
+    };
+
+    async function loadVideoList() {
+      try {
+        const res = await fetch('/api/videos');
+        const files = await res.json();
+        videoListEl.innerHTML = '';
+        if (!files.length) {
+          videoListEl.innerHTML = '<small style="color:#6b6a65">No videos generated yet.</small>';
+          return;
+        }
+        files.forEach((f, idx) => {
+          const row = document.createElement('div');
+          row.className = 'video-row';
+
+          const name = document.createElement('span');
+          name.className = 'video-name';
+          name.textContent = f.filename;
+
+          const actions = document.createElement('div');
+          actions.className = 'video-actions';
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'btn btn-secondary btn-sm';
+          playBtn.textContent = 'Play';
+          playBtn.onclick = () => playVideo(f.url, true);
+
+          const dlBtn = document.createElement('a');
+          dlBtn.className = 'btn btn-secondary btn-sm';
+          dlBtn.href = f.url;
+          dlBtn.download = f.filename;
+          dlBtn.textContent = 'Download';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'Delete';
+          delBtn.onclick = () => deleteVideo(f.filename);
+
+          actions.append(playBtn, dlBtn, delBtn);
+          row.append(name, actions);
+          videoListEl.appendChild(row);
+
+          if (idx === 0 && !previewEl.src) playVideo(f.url, false);
+        });
+      } catch {}
+    }
+    loadVideoList();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.className = 'status';
+      submitBtn.disabled = true;
+      let sec = 0;
+      statusEl.textContent = 'Rendering video... (0s elapsed)';
+      const timer = setInterval(() => {
+        sec++;
+        statusEl.textContent = `Rendering video... (${sec}s elapsed)`;
+      }, 1000);
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch('/api/generate', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Generation failed');
+
+        playVideo(data.videoUrl);
+        loadVideoList();
+        statusEl.textContent = `Done in ${sec}s!`;
+      } catch (err) {
+        statusEl.className = 'status error';
+        statusEl.textContent = 'Error: ' + err.message;
+      } finally {
+        clearInterval(timer);
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
