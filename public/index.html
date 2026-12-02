@@ -1,63 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lyrical Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false } };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Kalam&family=Montserrat:ital,wght@0,600;0,800;1,700&family=Noto+Sans+Devanagari:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Kalam&family=Montserrat:ital,wght@0,600;0,800;1,700&family=Noto+Sans+Devanagari:wght@700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f5f1;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #fafaf8;
-      --border: #e4e2dc;
-      --text: #18181b;
-      --muted: #6b6a65;
-      --accent: #b45309;
-      --accent-hover: #92400e;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
       --danger: #dc2626;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.07) 0px, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32V0h32' fill='none' stroke='%23e2e8f0' stroke-width='0.8'/%3E%3C/svg%3E");
       color: var(--text);
       min-height: 100vh;
-      padding: 28px 18px;
+      padding: 16px 24px 32px;
+      -webkit-font-smoothing: antialiased;
     }
+
     .topbar {
-      max-width: 1180px;
-      margin: 0 auto 20px;
+      max-width: none;
+      width: 100%;
+      margin: 0 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
-    .topbar h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-    .topbar span { color: var(--muted); font-size: 0.88rem; }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
 
     .layout {
-      max-width: 1180px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
       align-items: start;
     }
-    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
-    @media (min-width: 881px) { .right-sticky { position: sticky; top: 20px; } }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 881px) {
+      .right-sticky {
+        position: sticky;
+        top: 20px;
+      }
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
+
     .section-title {
       font-size: 0.82rem;
       text-transform: uppercase;
@@ -66,6 +107,7 @@
       font-weight: 700;
       margin: 0 0 12px;
     }
+
     .box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -73,8 +115,18 @@
       padding: 14px;
       margin-bottom: 16px;
     }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
 
     label {
       display: block;
@@ -83,7 +135,11 @@
       margin-bottom: 6px;
       color: #27272a;
     }
-    input[type="text"], input[type="file"], select, textarea {
+
+    input[type="text"],
+    input[type="file"],
+    select,
+    textarea {
       width: 100%;
       background: #fff;
       border: 1px solid var(--border);
@@ -93,14 +149,23 @@
       font-size: 0.9rem;
       outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
     textarea {
       min-height: 115px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.84rem;
       resize: vertical;
     }
-    .field { margin-bottom: 14px; }
+
+    .field {
+      margin-bottom: 14px;
+    }
 
     .btn {
       display: inline-flex;
@@ -114,14 +179,49 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-primary { width: 100%; background: var(--accent); color: #fff; padding: 12px; font-size: 0.96rem; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-secondary { background: #fff; border-color: var(--border); color: var(--text); }
-    .btn-secondary:hover { background: #f3f2ee; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
-    .btn-danger { background: #fff; border-color: #fecaca; color: var(--danger); }
-    .btn-danger:hover { background: #fef2f2; }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #f3f2ee;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .btn-danger {
+      background: #fff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fef2f2;
+    }
 
     .eta-bar {
       display: flex;
@@ -135,8 +235,17 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .status { margin-top: 10px; font-size: 0.86rem; color: var(--muted); text-align: center; }
-    .status.error { color: var(--danger); }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
 
     .yt-preview {
       display: none;
@@ -148,8 +257,18 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .yt-preview img { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; }
-    .yt-preview div { font-size: 0.82rem; color: var(--muted); }
+
+    .yt-preview img {
+      width: 88px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .yt-preview div {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
     .search-item {
       background: #fff;
@@ -159,7 +278,11 @@
       cursor: pointer;
       font-size: 0.86rem;
     }
-    .search-item:hover { border-color: var(--accent); background: #fffbeb; }
+
+    .search-item:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
 
     video#preview {
       width: 100%;
@@ -169,7 +292,14 @@
       display: none;
       margin-bottom: 12px;
     }
-    .video-list { display: grid; gap: 8px; max-height: 400px; overflow-y: auto; }
+
+    .video-list {
+      display: grid;
+      gap: 8px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
     .video-row {
       display: flex;
       justify-content: space-between;
@@ -181,15 +311,32 @@
       border-radius: 8px;
       font-size: 0.85rem;
     }
-    .video-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-    .video-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .video-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .video-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .tpl-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
-    @media (max-width: 560px) { .tpl-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 560px) {
+      .tpl-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .tpl-card {
       border: 2px solid var(--border);
       border-radius: 8px;
@@ -200,16 +347,35 @@
       color: #fff;
       transition: border-color 0.15s, transform 0.1s;
     }
-    .tpl-card:hover { transform: translateY(-1px); }
-    .tpl-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.25); }
-    .tpl-card small { display: block; margin-top: 6px; font-size: 0.7rem; color: #a1a1aa; }
+
+    .tpl-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .tpl-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.25);
+    }
+
+    .tpl-card small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: #a1a1aa;
+    }
 
     .anim-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
-    @media (max-width: 560px) { .anim-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    @media (max-width: 560px) {
+      .anim-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
     .anim-card {
       border: 1.5px solid var(--border);
       border-radius: 8px;
@@ -222,9 +388,64 @@
       color: #27272a;
       transition: border-color 0.15s, background 0.15s;
     }
-    .anim-card:hover { background: #fafaf8; }
-    .anim-card.active { border-color: var(--accent); background: #fffbeb; color: var(--accent); }
-    .anim-icon { font-size: 1rem; display: block; margin-bottom: 2px; color: #7c3aed; font-weight: 800; }
+
+    .faq-accordion {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .faq-accordion:hover {
+      border-color: #cbd5e1;
+    }
+
+    .faq-accordion>summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-accordion>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-accordion>summary::after {
+      content: '▾';
+      font-size: 0.85rem;
+      transition: transform 0.15s;
+    }
+
+    .faq-accordion[open]>summary::after {
+      transform: rotate(180deg);
+    }
+
+    .faq-accordion[open]>summary {
+      margin-bottom: 8px;
+    }
+
+    .anim-card:hover {
+      background: #fafaf8;
+    }
+
+    .anim-card.active {
+      border-color: var(--accent);
+      background: #fffbeb;
+      color: var(--accent);
+    }
+
+    .anim-icon {
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 2px;
+      color: #7c3aed;
+      font-weight: 800;
+    }
 
     .spotify-box {
       display: none;
@@ -234,15 +455,31 @@
       color: #a1a1aa;
       border-radius: 10px;
     }
-    .spotify-box audio { width: 100%; height: 36px; margin-bottom: 10px; }
+
+    .spotify-box audio {
+      width: 100%;
+      height: 36px;
+      margin-bottom: 10px;
+    }
+
     .spotify-lyrics {
       max-height: 150px;
       overflow-y: auto;
       text-align: center;
       scroll-behavior: smooth;
     }
-    .spotify-line { padding: 4px 0; font-size: 0.9rem; transition: all 0.2s; }
-    .spotify-line.active { color: #fff; font-size: 1.05rem; font-weight: 700; }
+
+    .spotify-line {
+      padding: 4px 0;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .spotify-line.active {
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
 
     .modal-backdrop {
       display: none;
@@ -255,7 +492,11 @@
       z-index: 50;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal {
       background: #fff;
       border: 1px solid var(--border);
@@ -266,34 +507,62 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
       text-align: center;
     }
-    .modal h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .modal p { margin: 0 0 18px; font-size: 0.86rem; color: var(--muted); word-break: break-all; }
-    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+    .modal h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
   </style>
 </head>
+
 <body>
 
-  <div class="topbar">
-    <h1>Lyrical Studio</h1>
-    <span>SRT + Audio to Stylish Video</span>
+  <div class="topbar backdrop-blur-md bg-white/90 shadow-sm rounded-2xl px-5 py-3 mb-5 border border-slate-200">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px rgba(217,119,6,0.28);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+      </div>
+      <div>
+        <h1 style="margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;">Lyrical Studio</h1>
+      </div>
+    </div>
+    <span style="background:#fff7ed;color:#b45309;border:1px solid #fed7aa;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:600;">SRT + Audio &rarr; Stylish Video</span>
   </div>
 
-  <div class="layout">
+  <div class="layout gap-6">
     <!-- Left: Controls -->
-    <div class="card">
+    <div class="card shadow-lg border-slate-200/80 rounded-2xl">
       <form id="form">
         <div class="section-title">Song Search / YouTube URL</div>
         <div class="field">
           <div style="display:flex;gap:6px;margin-bottom:8px;">
-            <input type="text" id="audioQuery" autocomplete="off" value="Tum Hi Ho" placeholder="Type song name or paste YouTube URL" />
+            <input type="text" id="audioQuery" autocomplete="off" value="Tum Hi Ho"
+              placeholder="Type song name or paste YouTube URL" />
             <input type="hidden" id="selectedAudioQuery" name="audioQuery" value="" />
             <select id="lyricsSource" style="width:auto;min-width:130px;">
-              <option value="liriqo" selected>LiriQo (Default)</option>
+              <option value="liriqo" selected>LiriQo</option>
               <option value="lrclib">LRCLIB</option>
             </select>
-            <button type="button" id="searchBtn" class="btn btn-secondary btn-sm" style="white-space:nowrap;">Search</button>
+            <button type="button" id="searchBtn" class="btn btn-secondary btn-sm"
+              style="white-space:nowrap;display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>Search</button>
           </div>
-          <div id="searchResults" style="margin-top:8px;display:grid;gap:6px;"></div>
+          <details class="faq-accordion" id="searchResultsAccordion" style="margin-top:8px;">
+            <summary>Search Results</summary>
+            <div id="searchResults" style="display:grid;gap:6px;"></div>
+          </details>
           <div class="yt-preview" id="ytPreview">
             <img id="ytThumb" src="" alt="YouTube thumbnail" />
             <div id="ytLabel">YouTube Video Linked</div>
@@ -302,21 +571,28 @@
 
         <div class="spotify-box" id="spotifyBox">
           <audio id="audioPreview" controls></audio>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:0.8rem;color:#d4d4d8;">
+          <div
+            style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:0.8rem;color:#d4d4d8;">
             <div>
               <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
                 <span>Start: <strong id="startLabel">0:00</strong></span>
-                <button type="button" id="setStartNow" style="background:none;border:none;color:#d4944a;cursor:pointer;font-size:0.75rem;padding:0;">Set Current</button>
+                <button type="button" id="setStartNow"
+                  style="background:none;border:none;color:#d4944a;cursor:pointer;font-size:0.75rem;padding:0;">Set
+                  Current</button>
               </div>
-              <input type="range" id="startRange" min="0" max="100" value="0" step="0.5" style="width:100%;accent-color:#d4944a;" />
+              <input type="range" id="startRange" min="0" max="100" value="0" step="0.5"
+                style="width:100%;accent-color:#d4944a;" />
               <input type="hidden" name="startTime" id="startTimeInput" value="0" />
             </div>
             <div>
               <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
                 <span>End: <strong id="endLabel">0:30</strong> (<span id="clipLenLabel">30s</span>)</span>
-                <button type="button" id="setEndNow" style="background:none;border:none;color:#d4944a;cursor:pointer;font-size:0.75rem;padding:0;">Set Current</button>
+                <button type="button" id="setEndNow"
+                  style="background:none;border:none;color:#d4944a;cursor:pointer;font-size:0.75rem;padding:0;">Set
+                  Current</button>
               </div>
-              <input type="range" id="endRange" min="0" max="100" value="30" step="0.5" style="width:100%;accent-color:#d4944a;" />
+              <input type="range" id="endRange" min="0" max="100" value="30" step="0.5"
+                style="width:100%;accent-color:#d4944a;" />
               <input type="hidden" name="endTime" id="endTimeInput" value="0" />
             </div>
           </div>
@@ -354,116 +630,162 @@
           </select>
         </div>
 
-        <div class="field">
-          <label>Entrance Effect</label>
-          <input type="hidden" id="animation" name="animation" value="rise" />
-          <div class="anim-grid" id="animGrid">
-            <div class="anim-card active" data-anim="rise"><span class="anim-icon">↑</span>Rise</div>
-            <div class="anim-card" data-anim="pop"><span class="anim-icon">◎</span>Pop</div>
-            <div class="anim-card" data-anim="fade"><span class="anim-icon">░</span>Fade</div>
-            <div class="anim-card" data-anim="typewriter"><span class="anim-icon">I_</span>Typewriter</div>
-            <div class="anim-card" data-anim="bounce"><span class="anim-icon">⌒</span>Bounce</div>
-            <div class="anim-card" data-anim="pan"><span class="anim-icon">→</span>Pan</div>
-            <div class="anim-card" data-anim="stomp"><span class="anim-icon">▣</span>Stomp</div>
-            <div class="anim-card" data-anim="merge"><span class="anim-icon">⇄</span>Merge</div>
-            <div class="anim-card" data-anim="block"><span class="anim-icon">▌</span>Block</div>
-            <div class="anim-card" data-anim="burst"><span class="anim-icon">✴</span>Burst</div>
-            <div class="anim-card" data-anim="roll"><span class="anim-icon">↻</span>Roll</div>
-            <div class="anim-card" data-anim="skate"><span class="anim-icon">▱</span>Skate</div>
-            <div class="anim-card" data-anim="spread"><span class="anim-icon">↔</span>Spread</div>
-            <div class="anim-card" data-anim="clarify"><span class="anim-icon">◐</span>Clarify</div>
-            <div class="anim-card" data-anim="wipe"><span class="anim-icon">◧</span>Wipe</div>
-            <div class="anim-card" data-anim="blur"><span class="anim-icon">◌</span>Blur</div>
-            <div class="anim-card" data-anim="drift"><span class="anim-icon">⇢</span>Drift</div>
-            <div class="anim-card" data-anim="tumble"><span class="anim-icon">⟲</span>Tumble</div>
-            <div class="anim-card" data-anim="neon"><span class="anim-icon">⚡</span>Neon</div>
-            <div class="anim-card" data-anim="scrapbook"><span class="anim-icon">❐</span>Scrapbook</div>
-            <div class="anim-card" data-anim="baseline"><span class="anim-icon">▁</span>Baseline</div>
-            <div class="anim-card" data-anim="combo-kinetic"><span class="anim-icon">✦</span>Kinetic Mix</div>
-            <div class="anim-card" data-anim="combo-energy"><span class="anim-icon">⚡</span>Energy Punch</div>
-            <div class="anim-card" data-anim="combo-editorial"><span class="anim-icon">❖</span>Editorial Flow</div>
-            <div class="anim-card" data-anim="combo-playful"><span class="anim-icon">◈</span>Playful Reel</div>
-            <div class="anim-card" data-anim="combo-random"><span class="anim-icon">🎲</span>Smart Random</div>
+        <div class="field" id="singleWordFontControl" style="display:none;">
+          <input type="hidden" id="swFontMode" name="swFontMode" value="custom" />
+          <input type="hidden" id="swEnFont" name="swEnFont" value="BebasNeue" />
+          <input type="hidden" id="swHiFont" name="swHiFont" value="NotoSansDevanagari" />
+          <input type="hidden" id="swEnFontUrl" name="swEnFontUrl" value="" />
+          <input type="hidden" id="swHiFontUrl" name="swHiFontUrl" value="" />
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(212,148,74,0.08);border:1px solid rgba(212,148,74,0.3);border-radius:8px;padding:8px 10px;">
+            <div style="font-size:12px;color:#e4e4e7;">
+              <div style="font-weight:600;color:#D4944A;">Single-Word Fonts</div>
+              <div id="swFontSummary" style="font-size:11px;color:#a1a1aa;margin-top:2px;">EN: BebasNeue | HI:
+                NotoSansDevanagari</div>
+            </div>
+            <button type="button" id="swFontBtn" class="btn-secondary"
+              style="padding:6px 10px;font-size:12px;white-space:nowrap;">Choose Fonts</button>
           </div>
+        </div>
+
+        <div class="field">
+          <details class="faq-accordion">
+            <summary>Entrance Effect</summary>
+            <input type="hidden" id="animation" name="animation" value="rise" />
+            <div class="anim-grid" id="animGrid">
+              <div class="anim-card active" data-anim="rise"><span class="anim-icon">↑</span>Rise</div>
+              <div class="anim-card" data-anim="pop"><span class="anim-icon">◎</span>Pop</div>
+              <div class="anim-card" data-anim="fade"><span class="anim-icon">░</span>Fade</div>
+              <div class="anim-card" data-anim="typewriter"><span class="anim-icon">I_</span>Typewriter</div>
+              <div class="anim-card" data-anim="bounce"><span class="anim-icon">⌒</span>Bounce</div>
+              <div class="anim-card" data-anim="pan"><span class="anim-icon">→</span>Pan</div>
+              <div class="anim-card" data-anim="stomp"><span class="anim-icon">▣</span>Stomp</div>
+              <div class="anim-card" data-anim="merge"><span class="anim-icon">⇄</span>Merge</div>
+              <div class="anim-card" data-anim="block"><span class="anim-icon">▌</span>Block</div>
+              <div class="anim-card" data-anim="burst"><span class="anim-icon">✴</span>Burst</div>
+              <div class="anim-card" data-anim="roll"><span class="anim-icon">↻</span>Roll</div>
+              <div class="anim-card" data-anim="skate"><span class="anim-icon">▱</span>Skate</div>
+              <div class="anim-card" data-anim="spread"><span class="anim-icon">↔</span>Spread</div>
+              <div class="anim-card" data-anim="clarify"><span class="anim-icon">◐</span>Clarify</div>
+              <div class="anim-card" data-anim="wipe"><span class="anim-icon">◧</span>Wipe</div>
+              <div class="anim-card" data-anim="blur"><span class="anim-icon">◌</span>Blur</div>
+              <div class="anim-card" data-anim="drift"><span class="anim-icon">⇢</span>Drift</div>
+              <div class="anim-card" data-anim="tumble"><span class="anim-icon">⟲</span>Tumble</div>
+              <div class="anim-card" data-anim="neon"><span class="anim-icon">⚡</span>Neon</div>
+              <div class="anim-card" data-anim="scrapbook"><span class="anim-icon">❐</span>Scrapbook</div>
+              <div class="anim-card" data-anim="baseline"><span class="anim-icon">▁</span>Baseline</div>
+              <div class="anim-card" data-anim="combo-kinetic"><span class="anim-icon">✦</span>Kinetic Mix</div>
+              <div class="anim-card" data-anim="combo-energy"><span class="anim-icon">⚡</span>Energy Punch</div>
+              <div class="anim-card" data-anim="combo-editorial"><span class="anim-icon">❖</span>Editorial Flow</div>
+              <div class="anim-card" data-anim="combo-playful"><span class="anim-icon">◈</span>Playful Reel</div>
+              <div class="anim-card" data-anim="combo-random"><span class="anim-icon">🎲</span>Smart Random</div>
+            </div>
+          </details>
         </div>
 
         <div class="field">
           <label for="bgImage">Add BG Image / Video (Optional)</label>
           <input type="file" id="bgImage" name="bgImage" accept="image/*,video/*" />
-          <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:400;font-size:0.8rem;cursor:pointer;">
+          <label
+            style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:400;font-size:0.8rem;cursor:pointer;">
             <input type="checkbox" id="bgOverlay" name="bgOverlay" style="width:auto;" /> Dark Shadow on BG
           </label>
         </div>
 
         <div class="field">
-          <label>Caption Template</label>
-          <input type="hidden" id="template" name="template" value="classic-gold" />
-          <div class="tpl-grid" id="tplGrid">
-            <div class="tpl-card active" data-tpl="classic-gold" style="background:#000;">
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;">KISI KA</div>
-              <div style="font-family:'Great Vibes',cursive;font-size:18px;color:#D4944A;line-height:1;">Khayaal</div>
-              <small>Classic Gold</small>
+          <details class="faq-accordion">
+            <summary>Caption Template</summary>
+            <input type="hidden" id="template" name="template" value="classic-gold" />
+            <div class="tpl-grid" id="tplGrid">
+              <div class="tpl-card active" data-tpl="classic-gold" style="background:#000;">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;">KISI KA</div>
+                <div style="font-family:'Great Vibes',cursive;font-size:18px;color:#D4944A;line-height:1;">Khayaal</div>
+                <small>Classic Gold</small>
+              </div>
+              <div class="tpl-card" data-tpl="lime-punch">
+                <div style="font-family:'Great Vibes',cursive;font-size:13px;">it as the fix</div>
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#A3E635;line-height:1;">SELLS</div>
+                <small>Lime Punch</small>
+              </div>
+              <div class="tpl-card" data-tpl="box-highlight">
+                <div><span
+                    style="background:#EAB308;color:#111;font-weight:800;font-size:11px;padding:1px 5px;font-style:italic;">I</span>
+                  <span
+                    style="background:#EF4444;color:#fff;font-weight:800;font-size:11px;padding:1px 5px;font-style:italic;">FIRED</span>
+                </div>
+                <div style="margin-top:3px;"><span
+                    style="background:#EF4444;color:#fff;font-weight:800;font-size:10px;padding:1px 5px;font-style:italic;">OUR
+                    BIGGEST</span></div>
+                <small>Box Highlight</small>
+              </div>
+              <div class="tpl-card" data-tpl="editorial-serif">
+                <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;">EARLY</div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:1px;color:#d4d4d8;">ACCESS
+                  IS
+                  OPEN</div>
+                <small>Editorial Serif</small>
+              </div>
+              <div class="tpl-card" data-tpl="neon-underline">
+                <div
+                  style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;font-style:italic;text-decoration:underline;text-decoration-color:#A3E635;">
+                  remember</div>
+                <div style="margin-top:3px;"><span
+                    style="background:#F97316;color:#111;font-family:'Bebas Neue',sans-serif;font-size:14px;padding:0 6px;">TRADE.</span>
+                </div>
+                <small>Neon + Box</small>
+              </div>
+              <div class="tpl-card" data-tpl="amber-stack">
+                <div style="font-family:'Great Vibes',cursive;font-size:12px;">Marketing</div>
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#FBBF24;line-height:1;">TEAMS LOSE
+                </div>
+                <small>Amber Stack</small>
+              </div>
+              <div class="tpl-card" data-tpl="white-brush" style="background:#fafafa;color:#111;">
+                <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;">Challan?</div>
+                <div
+                  style="background:#EF4444;color:#111;font-family:'Kalam',cursive;font-size:11px;padding:1px 6px;border-radius:3px;display:inline-block;">
+                  5th wala last</div>
+                <small style="color:#666;">White Brush</small>
+              </div>
+              <div class="tpl-card" data-tpl="red-impact">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#EF4444;line-height:1;">DELHI</div>
+                <div style="font-family:'Great Vibes',cursive;font-size:13px;color:#FACC15;">is officially</div>
+                <small>Red Impact</small>
+              </div>
+              <div class="tpl-card" data-tpl="hindi-poetic" style="background:#8E8CE8;color:#111;">
+                <div style="font-family:'Kalam',cursive;font-size:14px;line-height:1.2;">शौक ही नहीं</div>
+                <div style="font-family:'Kalam',cursive;font-size:13px;line-height:1.2;">खुद को साबित</div>
+                <small style="color:#222;">Hindi Poetic</small>
+              </div>
+              <div class="tpl-card" data-tpl="03-bold-promo-hook">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#FACC15;line-height:1;">PROMO HOOK
+                </div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:9px;color:#e4e4e7;">CLEAN CAPTION</div>
+                <small>Bold Promo</small>
+              </div>
+              <div class="tpl-card" data-tpl="05-warm-editorial-italic" style="background:#110E0B;">
+                <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#FDE68A;">Warm
+                  Italic</div>
+                <div style="font-family:'Playfair Display',serif;font-size:10px;color:#e7e5e4;">Editorial</div>
+                <small>Warm Serif</small>
+              </div>
+              <div class="tpl-card" data-tpl="10-lower-third-label" style="background:#09090B;">
+                <div
+                  style="background:#fff;color:#111;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;padding:1px 6px;display:inline-block;">
+                  LOWER THIRD</div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:9px;color:#d4d4d8;margin-top:2px;">Safe Zone
+                </div>
+                <small>Lower-Third</small>
+              </div>
+              <div class="tpl-card" data-tpl="desi-kalakaar" style="background:#000;">
+                <div
+                  style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,0.7);">
+                  MEIN <span style="color:#F59E0B;font-size:15px;text-shadow:0 0 10px rgba(245,158,11,0.8);">SARI</span>
+                </div>
+                <small>Desi Kalakaar</small>
+              </div>
             </div>
-            <div class="tpl-card" data-tpl="lime-punch">
-              <div style="font-family:'Great Vibes',cursive;font-size:13px;">it as the fix</div>
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#A3E635;line-height:1;">SELLS</div>
-              <small>Lime Punch</small>
-            </div>
-            <div class="tpl-card" data-tpl="box-highlight">
-              <div><span style="background:#EAB308;color:#111;font-weight:800;font-size:11px;padding:1px 5px;font-style:italic;">I</span> <span style="background:#EF4444;color:#fff;font-weight:800;font-size:11px;padding:1px 5px;font-style:italic;">FIRED</span></div>
-              <div style="margin-top:3px;"><span style="background:#EF4444;color:#fff;font-weight:800;font-size:10px;padding:1px 5px;font-style:italic;">OUR BIGGEST</span></div>
-              <small>Box Highlight</small>
-            </div>
-            <div class="tpl-card" data-tpl="editorial-serif">
-              <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;">EARLY</div>
-              <div style="font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:1px;color:#d4d4d8;">ACCESS IS OPEN</div>
-              <small>Editorial Serif</small>
-            </div>
-            <div class="tpl-card" data-tpl="neon-underline">
-              <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;font-style:italic;text-decoration:underline;text-decoration-color:#A3E635;">remember</div>
-              <div style="margin-top:3px;"><span style="background:#F97316;color:#111;font-family:'Bebas Neue',sans-serif;font-size:14px;padding:0 6px;">TRADE.</span></div>
-              <small>Neon + Box</small>
-            </div>
-            <div class="tpl-card" data-tpl="amber-stack">
-              <div style="font-family:'Great Vibes',cursive;font-size:12px;">Marketing</div>
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#FBBF24;line-height:1;">TEAMS LOSE</div>
-              <small>Amber Stack</small>
-            </div>
-            <div class="tpl-card" data-tpl="white-brush" style="background:#fafafa;color:#111;">
-              <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;">Challan?</div>
-              <div style="background:#EF4444;color:#111;font-family:'Kalam',cursive;font-size:11px;padding:1px 6px;border-radius:3px;display:inline-block;">5th wala last</div>
-              <small style="color:#666;">White Brush</small>
-            </div>
-            <div class="tpl-card" data-tpl="red-impact">
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#EF4444;line-height:1;">DELHI</div>
-              <div style="font-family:'Great Vibes',cursive;font-size:13px;color:#FACC15;">is officially</div>
-              <small>Red Impact</small>
-            </div>
-            <div class="tpl-card" data-tpl="hindi-poetic" style="background:#8E8CE8;color:#111;">
-              <div style="font-family:'Kalam',cursive;font-size:14px;line-height:1.2;">शौक ही नहीं</div>
-              <div style="font-family:'Kalam',cursive;font-size:13px;line-height:1.2;">खुद को साबित</div>
-              <small style="color:#222;">Hindi Poetic</small>
-            </div>
-            <div class="tpl-card" data-tpl="03-bold-promo-hook">
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:17px;color:#FACC15;line-height:1;">PROMO HOOK</div>
-              <div style="font-family:'Montserrat',sans-serif;font-size:9px;color:#e4e4e7;">CLEAN CAPTION</div>
-              <small>Bold Promo</small>
-            </div>
-            <div class="tpl-card" data-tpl="05-warm-editorial-italic" style="background:#110E0B;">
-              <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#FDE68A;">Warm Italic</div>
-              <div style="font-family:'Playfair Display',serif;font-size:10px;color:#e7e5e4;">Editorial</div>
-              <small>Warm Serif</small>
-            </div>
-            <div class="tpl-card" data-tpl="10-lower-third-label" style="background:#09090B;">
-              <div style="background:#fff;color:#111;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;padding:1px 6px;display:inline-block;">LOWER THIRD</div>
-              <div style="font-family:'Montserrat',sans-serif;font-size:9px;color:#d4d4d8;margin-top:2px;">Safe Zone</div>
-              <small>Lower-Third</small>
-            </div>
-            <div class="tpl-card" data-tpl="desi-kalakaar" style="background:#000;">
-              <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,0.7);">MEIN <span style="color:#F59E0B;font-size:15px;text-shadow:0 0 10px rgba(245,158,11,0.8);">SARI</span></div>
-              <small>Desi Kalakaar</small>
-            </div>
-          </div>
+          </details>
         </div>
 
         <div class="box" style="margin-bottom:14px;">
@@ -471,27 +793,32 @@
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <div id="wrapR1" style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
               <span id="lblR1">L1:</span>
-              <input type="color" id="r1Picker" value="#ffffff" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="color" id="r1Picker" value="#ffffff"
+                style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
               <input type="hidden" id="colorR1" name="colorR1" value="" />
             </div>
             <div id="wrapR2" style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
               <span>L2:</span>
-              <input type="color" id="r2Picker" value="#d4944a" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="color" id="r2Picker" value="#d4944a"
+                style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
               <input type="hidden" id="colorR2" name="colorR2" value="" />
             </div>
             <div id="wrapR3" style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
               <span>L3:</span>
-              <input type="color" id="r3Picker" value="#9a9a9a" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="color" id="r3Picker" value="#9a9a9a"
+                style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
               <input type="hidden" id="colorR3" name="colorR3" value="" />
             </div>
             <div id="wrapBox" style="display:none;align-items:center;gap:4px;font-size:0.8rem;">
               <span>Box/Line:</span>
-              <input type="color" id="boxColorPicker" value="#ef4444" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="color" id="boxColorPicker" value="#ef4444"
+                style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
               <input type="hidden" id="customBoxColor" name="customBoxColor" value="" />
             </div>
             <div style="display:flex;align-items:center;gap:4px;font-size:0.8rem;">
               <span>BG:</span>
-              <input type="color" id="bgColorPicker" value="#000000" style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
+              <input type="color" id="bgColorPicker" value="#000000"
+                style="width:32px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;cursor:pointer;" />
               <input type="hidden" id="customBgColor" name="customBgColor" value="" />
             </div>
             <button type="button" id="resetColorsBtn" class="btn btn-secondary btn-sm">Reset Default</button>
@@ -499,12 +826,16 @@
           <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:0.8rem;flex-wrap:wrap;">
             <span>Font Size: <strong id="fontScaleLabel">1.0x</strong></span>
             <button type="button" id="fontMinusBtn" class="btn btn-secondary btn-sm">-</button>
-            <input type="range" id="fontScaleRange" name="fontScale" min="0.5" max="3.0" step="0.1" value="1.0" style="flex:1;min-width:100px;accent-color:var(--accent);" />
+            <input type="range" id="fontScaleRange" name="fontScale" min="0.5" max="3.0" step="0.1" value="1.0"
+              style="flex:1;min-width:100px;accent-color:var(--accent);" />
             <button type="button" id="fontPlusBtn" class="btn btn-secondary btn-sm">+</button>
             <button type="button" id="openFontModalBtn" class="btn btn-secondary btn-sm">Font</button>
-            <button type="button" id="boldToggleBtn" class="btn btn-secondary btn-sm" style="font-weight:800;">B</button>
-            <button type="button" id="italicToggleBtn" class="btn btn-secondary btn-sm" style="font-style:italic;">I</button>
+            <button type="button" id="boldToggleBtn" class="btn btn-secondary btn-sm"
+              style="font-weight:800;">B</button>
+            <button type="button" id="italicToggleBtn" class="btn btn-secondary btn-sm"
+              style="font-style:italic;">I</button>
             <input type="hidden" id="customFont" name="customFont" value="" />
+            <input type="hidden" id="customFontUrl" name="customFontUrl" value="" />
             <input type="hidden" id="customBold" name="customBold" value="" />
             <input type="hidden" id="customItalic" name="customItalic" value="" />
           </div>
@@ -514,11 +845,14 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <label for="srtText" style="margin-bottom:0;">SRT / Lyrics</label>
             <div style="display:flex;gap:6px;">
-              <button type="button" id="wordSrtBtn" class="btn btn-secondary btn-sm">Convert to Word-by-Word SRT</button>
-              <button type="button" id="resetSrtBtn" class="btn btn-secondary btn-sm" style="display:none;">Reset SRT</button>
+              <button type="button" id="wordSrtBtn" class="btn btn-secondary btn-sm">Convert to Word-by-Word
+                SRT</button>
+              <button type="button" id="resetSrtBtn" class="btn btn-secondary btn-sm" style="display:none;">Reset
+                SRT</button>
             </div>
           </div>
-          <textarea id="srtText" name="srtText" placeholder="1&#10;00:00:00,400 --> 00:00:03,000&#10;{bold:KISI KA} {serif:Tak}&#10;{script:Khayaal}&#10;{muted:Nahi Hua}"></textarea>
+          <textarea id="srtText" name="srtText"
+            placeholder="1&#10;00:00:00,400 --> 00:00:03,000&#10;{bold:KISI KA} {serif:Tak}&#10;{script:Khayaal}&#10;{muted:Nahi Hua}"></textarea>
         </div>
 
         <div class="eta-bar">
@@ -528,13 +862,13 @@
 
         <input type="hidden" name="captionX" id="captionXInput" value="0.5" />
         <input type="hidden" name="captionY" id="captionYInput" value="0.5" />
-        <button type="submit" id="submitBtn" class="btn btn-primary">Generate Lyrical Video</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>Generate Lyrical Video</button>
         <div class="status" id="status"></div>
       </form>
     </div>
 
     <!-- Right: Preview & History -->
-    <div class="card right-sticky">
+    <div class="card right-sticky shadow-lg border-slate-200/80 rounded-2xl">
       <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>Live Style Preview</span>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -542,7 +876,8 @@
           <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.78rem;">Drag to move</span>
         </div>
       </div>
-      <canvas id="livePreviewCanvas" width="960" height="540" style="width:100%;max-height:380px;aspect-ratio:16/9;background:#000;border-radius:8px;margin:0 auto 16px;display:block;object-fit:contain;cursor:move;touch-action:none;"></canvas>
+      <canvas id="livePreviewCanvas" width="960" height="540"
+        style="width:100%;max-height:380px;aspect-ratio:16/9;background:#000;border-radius:8px;margin:0 auto 16px;display:block;object-fit:contain;cursor:move;touch-action:none;"></canvas>
 
       <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>Generated Videos</span>
@@ -557,18 +892,17 @@
   <div class="modal-backdrop" id="fontModal">
     <div class="modal" style="max-width:420px;text-align:left;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;">Choose Font (English & Hindi)</h3>
+        <h3 style="margin:0;">Choose Font (English &amp; Hindi)</h3>
         <button type="button" id="closeFontModalBtn" class="btn btn-secondary btn-sm">Close</button>
       </div>
-      <div style="display:grid;gap:8px;max-height:340px;overflow-y:auto;">
-        <div class="search-item font-opt" data-font="" style="font-weight:600;">Template Default</div>
-        <div class="search-item font-opt" data-font="BebasNeue" style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;">Bebas Neue — KISI KA</div>
-        <div class="search-item font-opt" data-font="GreatVibes" style="font-family:'Great Vibes',cursive;font-size:1.4rem;">Great Vibes — Khayaal</div>
-        <div class="search-item font-opt" data-font="PlayfairDisplay" style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;">Playfair Display — Editorial</div>
-        <div class="search-item font-opt" data-font="Montserrat" style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;">Montserrat — BOLD MODERN</div>
-        <div class="search-item font-opt" data-font="Kalam" style="font-family:'Kalam',cursive;font-size:1.2rem;">Kalam — शौक ही नहीं रहा (Hindi)</div>
-        <div class="search-item font-opt" data-font="NotoSansDevanagari" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:1.1rem;font-weight:700;">Noto Sans — हम तेरे बिन (Hindi)</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button type="button" id="fmTabEn" class="btn btn-sm"
+          style="flex:1;background:#d4944a;color:#111;font-weight:700;">English</button>
+        <button type="button" id="fmTabHi" class="btn btn-secondary btn-sm" style="flex:1;">Hindi</button>
       </div>
+      <input type="text" id="fmSearch" placeholder="🔍 Search fonts..."
+        style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;font-size:0.9rem;" />
+      <div id="fmList" style="display:grid;gap:8px;max-height:300px;overflow-y:auto;"></div>
     </div>
   </div>
 
@@ -587,7 +921,8 @@
       <p id="deleteTargetName">Are you sure you want to delete this video?</p>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
-        <button type="button" class="btn btn-danger" id="confirmDeleteBtn" style="background:#dc2626;color:#fff;border-color:#dc2626;">Yes, Delete</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn"
+          style="background:#dc2626;color:#fff;border-color:#dc2626;">Yes, Delete</button>
       </div>
     </div>
   </div>
@@ -706,7 +1041,7 @@
         if (audioPreview.currentTime < s || audioPreview.currentTime >= e) {
           audioPreview.currentTime = s;
         }
-        audioPreview.play().catch(() => {});
+        audioPreview.play().catch(() => { });
         previewPlayBtn.textContent = '⏸ Pause Clip';
       } else {
         audioPreview.pause();
@@ -773,7 +1108,7 @@
         div.textContent = c.text;
         div.onclick = () => {
           audioPreview.currentTime = c.start;
-          audioPreview.play().catch(() => {});
+          audioPreview.play().catch(() => { });
           drawLivePreview();
         };
         spotifyLyrics.appendChild(div);
@@ -848,7 +1183,7 @@
         audioPreview.src = data.audioUrl;
         spotifyBox.style.display = 'block';
         renderSpotifyLyrics();
-        audioPreview.play().catch(() => {});
+        audioPreview.play().catch(() => { });
       } catch (err) {
         statusEl.className = 'status error';
         statusEl.textContent = 'Audio load failed: ' + err.message;
@@ -982,7 +1317,7 @@
     function playVideo(url, autoPlay = false) {
       previewEl.src = url;
       previewEl.style.display = 'block';
-      if (autoPlay) previewEl.play().catch(() => {});
+      if (autoPlay) previewEl.play().catch(() => { });
     }
 
     const templateEl = document.getElementById('template');
@@ -1119,7 +1454,7 @@
         vid.playsInline = true;
         vid.onloadeddata = () => {
           previewBgVideo = vid;
-          vid.play().catch(() => {});
+          vid.play().catch(() => { });
           function vidLoop() {
             if (previewBgVideo === vid) {
               drawLivePreview();
@@ -1358,14 +1693,15 @@
       const cue = activeLyrics.find((c) => t >= c.start && t <= c.end) || activeLyrics[0];
       const fullText = cue ? cue.text : 'KISI KA Tak Khayaal Nahi Hua';
       let words = fullText.split(/\s+/).filter(Boolean);
+      let swWordIdx = 0;
       if (cue && textFlowEl.value === 'single-word' && words.length > 1) {
         const dur = Math.max(0.2, cue.end - cue.start);
         const progress = Math.max(0, Math.min(0.999, (t - cue.start) / dur));
-        const wordIdx = Math.floor(progress * words.length);
-        words = [words[wordIdx]];
+        swWordIdx = Math.floor(progress * words.length);
+        words = [words[swWordIdx]];
         if (typeof overrideElapsed !== 'number' && !audioPreview.paused) {
           const wordDur = dur / words.length;
-          elapsed = (t - cue.start) - wordIdx * (dur / fullText.split(/\s+/).filter(Boolean).length);
+          elapsed = (t - cue.start) - swWordIdx * (dur / fullText.split(/\s+/).filter(Boolean).length);
         }
       }
       const isHindi = /[\u0900-\u097F]/.test(fullText);
@@ -1419,7 +1755,24 @@
           Kalam: '48px "Kalam", cursive',
           NotoSansDevanagari: '700 44px "Noto Sans Devanagari", sans-serif',
         };
-        let baseFont = customFontEl.value ? FONT_CSS[customFontEl.value] : ((isHindi && templateEl.value !== 'hindi-poetic') ? FONT_CSS.NotoSansDevanagari : row.cfg.font);
+        let baseFont = customFontEl.value ? (FONT_CSS[customFontEl.value] || `700 48px "${customFontEl.value}", sans-serif`) : ((isHindi && templateEl.value !== 'hindi-poetic') ? FONT_CSS.NotoSansDevanagari : row.cfg.font);
+        if (isSingle) {
+          const swMode = document.getElementById('swFontMode')?.value || 'custom';
+          const swEn = document.getElementById('swEnFont')?.value || '';
+          const swHi = document.getElementById('swHiFont')?.value || '';
+          const isHiWord = /[\u0900-\u097F]/.test(row.text);
+          if (swMode === 'mixed') {
+            const pool = isHiWord
+              ? ['NotoSansDevanagari', 'Kalam', 'BebasNeue', 'Montserrat', 'PlayfairDisplay', 'GreatVibes']
+              : ['BebasNeue', 'GreatVibes', 'PlayfairDisplay', 'Montserrat', 'Kalam', 'NotoSansDevanagari'];
+            const seed = Math.abs(Math.round((cue ? cue.start : 0) * 100) + swWordIdx * 31);
+            baseFont = FONT_CSS[pool[seed % pool.length]];
+          } else if (isHiWord && swHi) {
+            baseFont = FONT_CSS[swHi] || `700 48px "${swHi}", sans-serif`;
+          } else if (!isHiWord && swEn) {
+            baseFont = FONT_CSS[swEn] || `700 56px "${swEn}", sans-serif`;
+          }
+        }
         if (customBoldEl.value === '1' && !/^\s*(700|800|bold)/.test(baseFont)) baseFont = 'bold ' + baseFont;
         if (customItalicEl.value === '1' && !/italic/.test(baseFont)) baseFont = 'italic ' + baseFont;
         liveCtx.font = baseFont;
@@ -1695,7 +2048,7 @@
 
           if (idx === 0 && !previewEl.src) playVideo(f.url, false);
         });
-      } catch {}
+      } catch { }
     }
     loadVideoList();
 
@@ -1728,5 +2081,299 @@
       }
     });
   </script>
+
+  <div id="swFontModal"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+    <div
+      style="background:#18181b;border:1px solid #3f3f46;border-radius:14px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.6);color:#f4f4f5;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:16px;color:#D4944A;">Choose Font (English &amp; Hindi)</h3>
+        <button type="button" id="swModalClose"
+          style="background:none;border:none;color:#a1a1aa;font-size:20px;cursor:pointer;line-height:1;">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:6px;background:#27272a;padding:4px;border-radius:8px;">
+          <button type="button" id="swTabEn"
+            style="flex:1;padding:7px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;background:#D4944A;color:#111;">English</button>
+          <button type="button" id="swTabHi"
+            style="flex:1;padding:7px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#a1a1aa;">Hindi</button>
+        </div>
+        <input type="text" id="swFontSearch" placeholder="🔍 Search fonts..."
+          style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;background:#27272a;color:#fff;border:1px solid #3f3f46;font-size:13px;" />
+        <div id="swFontList"
+          style="max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px;"></div>
+        <label
+          style="display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;background:rgba(212,148,74,0.1);border:1px solid rgba(212,148,74,0.3);cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="swMixedCheck" style="width:16px;height:16px;accent-color:#D4944A;" />
+          <span><strong>Random Mixed Fonts</strong> (har word par random font)</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:2px;">
+          <button type="button" id="swModalApply"
+            style="background:#D4944A;color:#111;border:none;border-radius:8px;padding:8px 18px;font-weight:700;font-size:13px;cursor:pointer;">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Yahan apni Google Fonts API Key paste karein:
+      const GOOGLE_FONTS_API_KEY = 'AIzaSyCl9SxEXh-nqyUza8E0iyLaHSvRFWix95A';
+
+      const swControl = document.getElementById('singleWordFontControl');
+      const swBtn = document.getElementById('swFontBtn');
+      const swModal = document.getElementById('swFontModal');
+      const swClose = document.getElementById('swModalClose');
+      const swApply = document.getElementById('swModalApply');
+      const swTabEn = document.getElementById('swTabEn');
+      const swTabHi = document.getElementById('swTabHi');
+      const swFontList = document.getElementById('swFontList');
+      const swMixedCheck = document.getElementById('swMixedCheck');
+      const swFontMode = document.getElementById('swFontMode');
+      const swEnFont = document.getElementById('swEnFont');
+      const swHiFont = document.getElementById('swHiFont');
+      const swEnFontUrl = document.getElementById('swEnFontUrl');
+      const swHiFontUrl = document.getElementById('swHiFontUrl');
+      const swSummary = document.getElementById('swFontSummary');
+      const swFontSearch = document.getElementById('swFontSearch');
+      const tfEl = document.getElementById('textFlow');
+      const gfUrlMap = {};
+
+      let activeTab = 'en';
+      let tempEn = swEnFont.value || 'BebasNeue';
+      let tempHi = swHiFont.value || 'NotoSansDevanagari';
+      let loadedGfItems = null;
+
+      const BUILTIN_EN = [
+        { value: 'BebasNeue', label: 'Bebas Neue (Bold Caps)' },
+        { value: 'Montserrat', label: 'Montserrat (Modern Bold)' },
+        { value: 'PlayfairDisplay', label: 'Playfair Display (Serif)' },
+        { value: 'GreatVibes', label: 'Great Vibes (Script)' },
+        { value: 'Kalam', label: 'Kalam (Handwritten)' },
+        { value: 'NotoSansDevanagari', label: 'Noto Sans (Clean)' }
+      ];
+      const BUILTIN_HI = [
+        { value: 'NotoSansDevanagari', label: 'Noto Sans Devanagari (Bold)' },
+        { value: 'Kalam', label: 'Kalam (Hindi Handwritten)' },
+        { value: 'BebasNeue', label: 'Bebas Neue' },
+        { value: 'Montserrat', label: 'Montserrat' },
+        { value: 'PlayfairDisplay', label: 'Playfair Display' },
+        { value: 'GreatVibes', label: 'Great Vibes' }
+      ];
+
+      function loadGoogleFontCss(family) {
+        if (!family || ['BebasNeue', 'Montserrat', 'PlayfairDisplay', 'GreatVibes', 'Kalam', 'NotoSansDevanagari'].includes(family)) return;
+        const id = 'gf-link-' + family.replace(/\s+/g, '-');
+        if (document.getElementById(id)) return;
+        const link = document.createElement('link');
+        link.id = id;
+        link.rel = 'stylesheet';
+        link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@400;700&display=swap`;
+        document.head.appendChild(link);
+      }
+
+      async function ensureLiveGoogleFonts() {
+        if (loadedGfItems !== null) return;
+        if (!GOOGLE_FONTS_API_KEY) {
+          loadedGfItems = [];
+          return;
+        }
+        swFontList.innerHTML = '<div style="padding:16px;text-align:center;color:#a1a1aa;font-size:12px;">Loading live Google Fonts...</div>';
+        try {
+          const res = await fetch(`https://www.googleapis.com/webfonts/v1/webfonts?key=${encodeURIComponent(GOOGLE_FONTS_API_KEY)}&sort=popularity`);
+          const data = await res.json();
+          if (data.error) {
+            swFontList.innerHTML = `<div style="padding:12px;color:#f87171;font-size:12px;">Google Fonts API Error: ${data.error.message || 'Invalid key'}</div>`;
+            loadedGfItems = [];
+            return;
+          }
+          loadedGfItems = (data.items || []).slice(0, 400);
+          loadedGfItems.forEach((it) => {
+            gfUrlMap[it.family] = (it.files && (it.files['700'] || it.files.regular)) || '';
+          });
+        } catch (err) {
+          swFontList.innerHTML = `<div style="padding:12px;color:#f87171;font-size:12px;">Network Error: ${err.message}</div>`;
+          loadedGfItems = [];
+        }
+      }
+
+      function renderFontList() {
+        const q = (swFontSearch.value || '').trim().toLowerCase();
+        const isHi = activeTab === 'hi';
+        const builtins = isHi ? BUILTIN_HI : BUILTIN_EN;
+        const selectedVal = isHi ? tempHi : tempEn;
+
+        const items = [...builtins];
+        if (loadedGfItems && loadedGfItems.length) {
+          loadedGfItems.forEach((it) => {
+            if (isHi && !(it.subsets || []).includes('devanagari')) return;
+            items.push({ value: it.family, label: it.family });
+          });
+        }
+
+        const filtered = items.filter((it) => !q || it.label.toLowerCase().includes(q) || it.value.toLowerCase().includes(q));
+        swFontList.innerHTML = '';
+        if (!filtered.length) {
+          swFontList.innerHTML = '<div style="padding:14px;text-align:center;color:#71717a;font-size:12px;">No fonts found</div>';
+          return;
+        }
+
+        filtered.slice(0, 80).forEach((it) => {
+          loadGoogleFontCss(it.value);
+          const isSelected = it.value === selectedVal;
+          const row = document.createElement('button');
+          row.type = 'button';
+          const cssFamily = it.value === 'BebasNeue' ? "'Bebas Neue', sans-serif"
+            : it.value === 'GreatVibes' ? "'Great Vibes', cursive"
+              : it.value === 'PlayfairDisplay' ? "'Playfair Display', serif"
+                : it.value === 'NotoSansDevanagari' ? "'Noto Sans Devanagari', sans-serif"
+                  : `'${it.value}', sans-serif`;
+          row.style.cssText = `display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:9px 12px;border-radius:8px;border:1px solid ${isSelected ? '#D4944A' : '#3f3f46'};background:${isSelected ? 'rgba(212,148,74,0.16)' : '#27272a'};color:#fff;cursor:pointer;font-size:14px;font-family:${cssFamily};`;
+          const sample = isHi ? 'हम तेरे बिन' : 'KISI KA';
+          row.innerHTML = `<span>${it.label} — ${sample}</span><span style="font-size:11px;font-family:sans-serif;color:${isSelected ? '#D4944A' : '#71717a'};">${isSelected ? 'Selected' : 'Select'}</span>`;
+          row.addEventListener('click', () => {
+            if (isHi) tempHi = it.value;
+            else tempEn = it.value;
+            loadGoogleFontCss(it.value);
+            renderFontList();
+          });
+          swFontList.appendChild(row);
+        });
+      }
+
+      async function setTab(tab) {
+        activeTab = tab;
+        swTabEn.style.background = tab === 'en' ? '#D4944A' : 'transparent';
+        swTabEn.style.color = tab === 'en' ? '#111' : '#a1a1aa';
+        swTabHi.style.background = tab === 'hi' ? '#D4944A' : 'transparent';
+        swTabHi.style.color = tab === 'hi' ? '#111' : '#a1a1aa';
+        await ensureLiveGoogleFonts();
+        renderFontList();
+      }
+
+      function updateSwVisibility() {
+        if (swControl && tfEl) {
+          swControl.style.display = tfEl.value === 'single-word' ? 'block' : 'none';
+        }
+      }
+      function updateSwSummary() {
+        if (swFontMode.value === 'mixed') {
+          swSummary.textContent = 'Random Mixed Fonts';
+        } else {
+          swSummary.textContent = `EN: ${swEnFont.value} | HI: ${swHiFont.value}`;
+        }
+      }
+      function syncMixedState() {
+        const isMixed = swMixedCheck.checked;
+        swFontList.style.opacity = isMixed ? '0.45' : '1';
+        swFontList.style.pointerEvents = isMixed ? 'none' : 'auto';
+      }
+
+      if (tfEl) {
+        tfEl.addEventListener('change', updateSwVisibility);
+        updateSwVisibility();
+      }
+      swTabEn.addEventListener('click', () => setTab('en'));
+      swTabHi.addEventListener('click', () => setTab('hi'));
+      swFontSearch.addEventListener('input', renderFontList);
+
+      swBtn.addEventListener('click', async () => {
+        tempEn = swEnFont.value || 'BebasNeue';
+        tempHi = swHiFont.value || 'NotoSansDevanagari';
+        swMixedCheck.checked = swFontMode.value === 'mixed';
+        syncMixedState();
+        swModal.style.display = 'flex';
+        await setTab(activeTab);
+      });
+      swMixedCheck.addEventListener('change', syncMixedState);
+      swClose.addEventListener('click', () => { swModal.style.display = 'none'; });
+      swModal.addEventListener('click', (e) => { if (e.target === swModal) swModal.style.display = 'none'; });
+      swApply.addEventListener('click', () => {
+        swFontMode.value = swMixedCheck.checked ? 'mixed' : 'custom';
+        swEnFont.value = tempEn;
+        swHiFont.value = tempHi;
+        swEnFontUrl.value = gfUrlMap[tempEn] || '';
+        swHiFontUrl.value = gfUrlMap[tempHi] || '';
+        loadGoogleFontCss(tempEn);
+        loadGoogleFontCss(tempHi);
+        updateSwSummary();
+        swModal.style.display = 'none';
+        if (typeof drawLivePreview === 'function') drawLivePreview();
+      });
+
+      // Also wire up the main "Choose Font (English & Hindi)" modal (#fontModal)
+      const fmTabEn = document.getElementById('fmTabEn');
+      const fmTabHi = document.getElementById('fmTabHi');
+      const fmSearch = document.getElementById('fmSearch');
+      const fmList = document.getElementById('fmList');
+      const customFontInput = document.getElementById('customFont');
+      const customFontUrlInput = document.getElementById('customFontUrl');
+      const openFmBtn = document.getElementById('openFontModalBtn');
+      const fontModalEl = document.getElementById('fontModal');
+      let fmTab = 'en';
+
+      async function renderFmList() {
+        await ensureLiveGoogleFonts();
+        const q = (fmSearch.value || '').trim().toLowerCase();
+        const isHi = fmTab === 'hi';
+        const items = [...(isHi ? BUILTIN_HI : BUILTIN_EN)];
+        if (loadedGfItems && loadedGfItems.length) {
+          loadedGfItems.forEach((it) => {
+            if (isHi && !(it.subsets || []).includes('devanagari')) return;
+            items.push({ value: it.family, label: it.family });
+          });
+        }
+        const filtered = items.filter((it) => !q || it.label.toLowerCase().includes(q) || it.value.toLowerCase().includes(q));
+        fmList.innerHTML = '';
+        if (!filtered.length) {
+          fmList.innerHTML = '<div style="padding:12px;text-align:center;color:#71717a;font-size:12px;">No fonts found</div>';
+          return;
+        }
+        filtered.slice(0, 80).forEach((it) => {
+          loadGoogleFontCss(it.value);
+          const div = document.createElement('div');
+          div.className = 'search-item font-opt';
+          if (customFontInput.value === it.value) div.classList.add('active');
+          const cssFamily = it.value === 'BebasNeue' ? "'Bebas Neue', sans-serif"
+            : it.value === 'GreatVibes' ? "'Great Vibes', cursive"
+              : it.value === 'PlayfairDisplay' ? "'Playfair Display', serif"
+                : it.value === 'NotoSansDevanagari' ? "'Noto Sans Devanagari', sans-serif"
+                  : `'${it.value}', sans-serif`;
+          div.style.fontFamily = cssFamily;
+          div.style.fontSize = '1.1rem';
+          const sample = isHi ? 'हम तेरे बिन' : 'KISI KA';
+          div.textContent = `${it.label} — ${sample}`;
+          div.addEventListener('click', () => {
+            customFontInput.value = it.value;
+            if (customFontUrlInput) customFontUrlInput.value = gfUrlMap[it.value] || '';
+            loadGoogleFontCss(it.value);
+            fontModalEl.classList.remove('open');
+            if (typeof drawLivePreview === 'function') drawLivePreview();
+          });
+          fmList.appendChild(div);
+        });
+      }
+
+      if (fmTabEn && fmTabHi && openFmBtn) {
+        fmTabEn.addEventListener('click', () => {
+          fmTab = 'en';
+          fmTabEn.style.background = '#d4944a'; fmTabEn.style.color = '#111';
+          fmTabHi.style.background = ''; fmTabHi.style.color = '';
+          fmTabHi.className = 'btn btn-secondary btn-sm';
+          renderFmList();
+        });
+        fmTabHi.addEventListener('click', () => {
+          fmTab = 'hi';
+          fmTabHi.style.background = '#d4944a'; fmTabHi.style.color = '#111';
+          fmTabEn.style.background = ''; fmTabEn.style.color = '';
+          fmTabEn.className = 'btn btn-secondary btn-sm';
+          renderFmList();
+        });
+        fmSearch.addEventListener('input', renderFmList);
+        openFmBtn.addEventListener('click', () => renderFmList());
+      }
+    })();
+  </script>
 </body>
+
 </html>

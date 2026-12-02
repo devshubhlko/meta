@@ -130,8 +130,26 @@ function resolveEffect(rawAnim, seedIdx) {
   return pool[Math.abs(seedIdx) % pool.length];
 }
 
-export async function createRenderer(width, height, templateName = 'classic-gold', bgImagePath = null, captionX = 0.5, captionY = 0.5, bgOverlay = false, colorR1 = '', colorR2 = '', colorR3 = '', customBgColor = '', customBoxColor = '', fontScale = 1.0, animation = 'rise', textFlow = 'word-by-word', customFont = '', customBold = false, customItalic = false, transparentBg = false) {
+export async function createRenderer(width, height, templateName = 'classic-gold', bgImagePath = null, captionX = 0.5, captionY = 0.5, bgOverlay = false, colorR1 = '', colorR2 = '', colorR3 = '', customBgColor = '', customBoxColor = '', fontScale = 1.0, animation = 'rise', textFlow = 'word-by-word', customFont = '', customBold = false, customItalic = false, transparentBg = false, swFontMode = 'custom', swEnFont = '', swHiFont = '', swEnFontUrl = '', swHiFontUrl = '', customFontUrl = '') {
   registerFonts();
+  const ensureRemoteFont = async (name, url) => {
+    if (!name || !url) return;
+    const safeName = name.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const fontPath = path.join(FONTS_DIR, `${safeName}.ttf`);
+    if (!fs.existsSync(fontPath)) {
+      const res = await fetch(url);
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        fs.writeFileSync(fontPath, buf);
+      }
+    }
+    if (fs.existsSync(fontPath)) {
+      GlobalFonts.registerFromPath(fontPath, name);
+    }
+  };
+  await ensureRemoteFont(customFont, customFontUrl);
+  await ensureRemoteFont(swEnFont, swEnFontUrl);
+  await ensureRemoteFont(swHiFont, swHiFontUrl);
   const packTpl = TEMPLATE_PACK[templateName];
   const baseTpl = packTpl
     ? { bg: packTpl.bg, glow: packTpl.glow, serif: packTpl.r1, bold: packTpl.r2, script: packTpl.r2, muted: packTpl.r3 }
@@ -196,7 +214,36 @@ export async function createRenderer(width, height, templateName = 'classic-gold
     const fadeOutDuration = Math.min(0.25, cueDuration * 0.25);
     const globalAlpha = remaining < fadeOutDuration ? easeOutCubic(remaining / fadeOutDuration) : 1;
 
-    const rows = cue.rows;
+    let rows = cue.rows;
+    if (textFlow === 'single-word') {
+      const allWords = [];
+      cue.rows.forEach((tokens) => {
+        tokens.forEach((tok) => {
+          tok.text.split(/\s+/).filter(Boolean).forEach((w) => {
+            allWords.push({ text: w, style: tok.style });
+          });
+        });
+      });
+      if (allWords.length > 0) {
+        const progress = Math.max(0, Math.min(0.999, elapsed / cueDuration));
+        const wordIdx = Math.floor(progress * allWords.length);
+        const chosen = allWords[wordIdx];
+        const isHiWord = /[\u0900-\u097F]/.test(chosen.text);
+        let swFont = '';
+        if (swFontMode === 'mixed') {
+          const pool = isHiWord
+            ? ['NotoSansDevanagari', 'Kalam', 'BebasNeue', 'Montserrat', 'PlayfairDisplay', 'GreatVibes']
+            : ['BebasNeue', 'GreatVibes', 'PlayfairDisplay', 'Montserrat', 'Kalam', 'NotoSansDevanagari'];
+          const seed = Math.abs(Math.round(cue.start * 100) + wordIdx * 31);
+          swFont = pool[seed % pool.length];
+        } else if (isHiWord && swHiFont) {
+          swFont = swHiFont;
+        } else if (!isHiWord && swEnFont) {
+          swFont = swEnFont;
+        }
+        rows = [[{ text: chosen.text, style: chosen.style, swFont }]];
+      }
+    }
     const ROW_KEYS = ['serif', 'bold', 'muted'];
     const rowMetrics = rows.map((tokens, rowIdx) => {
       let rowWidth = 0;
@@ -204,7 +251,7 @@ export async function createRenderer(width, height, templateName = 'classic-gold
       const rowKey = ROW_KEYS[rowIdx] || 'muted';
       const measuredTokens = tokens.map((tok, idx) => {
         const cfg = tpl[rowKey] || tpl.serif;
-        const fontFamily = customFont || getFontFamily(tok, cfg);
+        const fontFamily = tok.swFont || customFont || getFontFamily(tok, cfg);
         const fontSize = Math.round(baseUnit * cfg.sizeRatio * fontScale);
         const weight = customBold ? '800 ' : (fontFamily === 'Montserrat' ? '800 ' : fontFamily === 'PlayfairDisplay' || fontFamily === 'NotoSansDevanagari' ? '700 ' : '');
         const italic = customItalic ? 'italic ' : '';

@@ -40,7 +40,7 @@ function getAudioDuration(audioPath) {
   }
 }
 
-async function generateVideo({ srtPath, audioPath, outPath, aspect = '16:9', fps = 24, maxDuration = 0, startTime = 0, endTime = 0, template = 'classic-gold', bgImagePath = null, bgVideoPath = null, captionX = 0.5, captionY = 0.5, bgOverlay = false, colorR1 = '', colorR2 = '', colorR3 = '', customBoxColor = '', customBgColor = '', fontScale = 1.0, animation = 'rise', textFlow = 'word-by-word', customFont = '', customBold = false, customItalic = false }) {
+async function generateVideo({ srtPath, audioPath, outPath, aspect = '16:9', fps = 24, maxDuration = 0, startTime = 0, endTime = 0, template = 'classic-gold', bgImagePath = null, bgVideoPath = null, captionX = 0.5, captionY = 0.5, bgOverlay = false, colorR1 = '', colorR2 = '', colorR3 = '', customBoxColor = '', customBgColor = '', fontScale = 1.0, animation = 'rise', textFlow = 'word-by-word', customFont = '', customFontUrl = '', customBold = false, customItalic = false, swFontMode = 'custom', swEnFont = '', swHiFont = '', swEnFontUrl = '', swHiFontUrl = '' }) {
   const preset = ASPECT_PRESETS[aspect] || ASPECT_PRESETS['16:9'];
   const cues = parseSrt(srtPath);
   if (cues.length === 0) {
@@ -59,7 +59,7 @@ async function generateVideo({ srtPath, audioPath, outPath, aspect = '16:9', fps
   const totalDuration = Math.max(1, clipEnd - clipStart);
   const totalFrames = Math.ceil(totalDuration * fps);
 
-  const renderFrame = await createRenderer(preset.width, preset.height, template, bgImagePath, captionX, captionY, bgOverlay, colorR1, colorR2, colorR3, customBgColor, customBoxColor, fontScale, animation, textFlow, customFont, customBold, customItalic, Boolean(bgVideoPath));
+  const renderFrame = await createRenderer(preset.width, preset.height, template, bgImagePath, captionX, captionY, bgOverlay, colorR1, colorR2, colorR3, customBgColor, customBoxColor, fontScale, animation, textFlow, customFont, customBold, customItalic, Boolean(bgVideoPath), swFontMode, swEnFont, swHiFont, swEnFontUrl, swHiFontUrl, customFontUrl);
 
   const ffmpegArgs = bgVideoPath
     ? [
@@ -297,6 +297,12 @@ app.post(
     const animation = req.body?.animation || 'rise';
     const textFlow = req.body?.textFlow || 'word-by-word';
     const customFont = req.body?.customFont?.trim() || '';
+    const customFontUrl = req.body?.customFontUrl?.trim() || '';
+    const swFontMode = req.body?.swFontMode || 'custom';
+    const swEnFont = req.body?.swEnFont?.trim() || '';
+    const swHiFont = req.body?.swHiFont?.trim() || '';
+    const swEnFontUrl = req.body?.swEnFontUrl?.trim() || '';
+    const swHiFontUrl = req.body?.swHiFontUrl?.trim() || '';
     const customBold = req.body?.customBold === '1';
     const customItalic = req.body?.customItalic === '1';
     const maxDuration = Math.max(0, parseInt(req.body?.maxDuration, 10) || 0);
@@ -354,6 +360,12 @@ app.post(
         animation,
         textFlow,
         customFont,
+        customFontUrl,
+        swFontMode,
+        swEnFont,
+        swHiFont,
+        swEnFontUrl,
+        swHiFontUrl,
         customBold,
         customItalic,
         fps: 24,
